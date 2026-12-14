@@ -1,0 +1,2529 @@
+index.html<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>One Piece: Grand Line Destiny, Saga Voyage & Territory Conquest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700;800&family=Pirata+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ocean-deep: #040b14;
+      --ocean-mid: #0a192f;
+      --ocean-card: #0e223d;
+      --gold-bright: #f5c451;
+      --gold-dark: #b8831e;
+      --parchment: #f4e5c8;
+      --parchment-edge: #c8a468;
+      --ink-brown: #2a180b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--ocean-deep);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(20, 52, 92, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(184, 131, 30, 0.14) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 12px);
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Mobile Touch Optimization: eliminate 300ms tap delay & ensure reliable hits */
+    button, [data-action], select, input, textarea, a {
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    .touch-target {
+      min-height: 44px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .font-pirate { font-family: 'Pirata One', cursive; letter-spacing: 0.04em; }
+    .font-cinzel { font-family: 'Cinzel', serif; }
+
+    /* Wanted & Cross Guild Posters */
+    .wanted-poster {
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,0.45) 0%, transparent 60%),
+        radial-gradient(circle at 80% 85%, rgba(168, 128, 70, 0.3) 0%, transparent 65%),
+        linear-gradient(135deg, rgba(220,195,149,0.35) 0%, rgba(244,229,200,0.85) 50%, rgba(205,175,122,0.45) 100%);
+      color: var(--ink-brown);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8), inset 0 0 36px rgba(139, 98, 43, 0.45);
+      border: 6px solid var(--parchment-edge);
+    }
+
+    .cross-guild-poster {
+      background-color: #ece7dd;
+      background-image:
+        radial-gradient(circle at 50% 30%, rgba(255,255,255,0.65) 0%, transparent 70%),
+        linear-gradient(180deg, #f5f0e6 0%, #d5ccbc 100%);
+      color: #162235;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8), inset 0 0 32px rgba(22, 34, 53, 0.25);
+      border: 6px solid #2b4c7e;
+    }
+
+    .poster-frame {
+      border: 3px solid currentColor;
+      box-shadow: inset 0 0 14px rgba(0,0,0,0.22);
+    }
+
+    /* Rarity Badges */
+    .rarity-common { background: #334155; color: #e2e8f0; border: 1px solid #64748b; }
+    .rarity-uncommon { background: #065f46; color: #a7f3d0; border: 1px solid #10b981; }
+    .rarity-rare { background: #1d4ed8; color: #bfdbfe; border: 1px solid #3b82f6; }
+    .rarity-legendary { background: #6d28d9; color: #ddd6fe; border: 1px solid #8b5cf6; }
+    .rarity-mythical { background: linear-gradient(90deg, #991b1b, #b45309); color: #fef08a; border: 1px solid #f59e0b; }
+
+    /* Buttons */
+    .btn-pirate {
+      background: linear-gradient(180deg, #f5c451 0%, #c88a1e 100%);
+      color: #1c1105;
+      font-weight: 800;
+      border: 2px solid #fde68a;
+      box-shadow: 0 4px 14px rgba(245, 196, 81, 0.35);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .btn-pirate:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn-pirate:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.6); }
+
+    .btn-crimson {
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+      color: #fff;
+      font-weight: 800;
+      border: 2px solid #fca5a5;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .btn-crimson:active:not(:disabled) { transform: scale(0.97); }
+    .btn-crimson:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Animations */
+    @keyframes hakiFlash {
+      0% { transform: scale(0.98); filter: brightness(1); }
+      50% { transform: scale(1.015); filter: brightness(1.3); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+    .animate-haki { animation: hakiFlash 0.4s ease-out; }
+
+    @keyframes mapPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .map-node-pulse { animation: mapPulse 1.8s infinite ease-in-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION & GAME MODE BAR -->
+  <header class="sticky top-0 z-40 bg-[#040b14]/95 backdrop-blur-md border-b border-amber-500/30 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-700 flex items-center justify-center border-2 border-amber-200 shadow-lg shrink-0">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-slate-950" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C7.58 2 4 5.58 4 10c0 2.76 1.4 5.19 3.53 6.62L7 20h10l-.53-3.38C18.6 15.19 20 12.76 20 10c0-4.42-3.58-8-8-8zm-3 9a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm6 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm-4 4h2v2h-2v-2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-pirate text-xl sm:text-3xl text-amber-400 leading-none tracking-wider drop-shadow">ONE PIECE: GRAND LINE SAGA</h1>
+          <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium">42-Island Conquest • Destiny Wheels • Live Map</p>
+        </div>
+      </div>
+
+      <!-- Game Mode Switcher & World Save Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div class="bg-slate-900/95 p-1 rounded-xl border border-slate-700 flex items-center">
+          <button type="button" id="btnModeClassic" data-action="set-mode" data-mode="classic" class="touch-target px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-amber-500 text-slate-950 shadow">
+            🧭 Classic
+          </button>
+          <button type="button" id="btnModeOngoing" data-action="set-mode" data-mode="ongoing" class="touch-target px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white">
+            🌍 Ongoing World
+          </button>
+        </div>
+
+        <button type="button" id="btnShareWorld" data-action="open-share" class="hidden touch-target px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-950/90 hover:bg-sky-900 text-sky-200 border border-sky-700/70 transition">
+          ⇄ Share
+        </button>
+
+        <button type="button" id="btnResetEra" data-action="open-reset" class="hidden touch-target px-3 py-1.5 rounded-xl text-xs font-bold bg-red-950/90 hover:bg-red-900 text-red-200 border border-red-700/70 transition">
+          ↺ Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs (Horizontally Scrollable on Mobile) & Saga Status -->
+    <div class="bg-[#081529] border-t border-slate-800/90 px-2 sm:px-6 py-1.5">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+        <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+          <button type="button" data-action="switch-tab" data-tab="create" id="tab-create" class="phase-tab touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-500/20 text-amber-300 border border-amber-500/50">
+            1. Destiny Wheels
+          </button>
+          <button type="button" data-action="switch-tab" data-tab="crew" id="tab-crew" class="phase-tab touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-white border border-transparent">
+            2. Crew (<span id="navCrewCount">0</span>/6)
+          </button>
+          <button type="button" data-action="switch-tab" data-tab="voyage" id="tab-voyage" class="phase-tab touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-white border border-transparent">
+            3. Saga & Raids
+          </button>
+          <button type="button" data-action="switch-tab" data-tab="map" id="tab-map" class="phase-tab touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-white border border-transparent">
+            4. Live 42-Island Map
+          </button>
+          <button type="button" data-action="switch-tab" data-tab="leaderboard" id="tab-leaderboard" class="phase-tab touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-white border border-transparent">
+            5. Leaderboard
+          </button>
+        </nav>
+
+        <!-- Saga Act & Poneglyph Tracker -->
+        <div class="flex items-center justify-between sm:justify-end gap-2 text-[11px]">
+          <span class="px-2 py-1 rounded-lg bg-slate-900 border border-amber-500/30 text-amber-300 font-bold truncate">
+            ⚓ <span id="headerActBadge">Act I: East Blue</span>
+          </span>
+          <span class="px-2 py-1 rounded-lg bg-slate-900 border border-red-500/30 text-red-300 font-bold shrink-0">
+            🟥 Poneglyphs: <span id="headerPoneglyphBadge">0</span>/4
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FLOATING TOAST CONTAINER (pointer-events-none so it NEVER blocks taps) -->
+  <div id="toastContainer" class="fixed bottom-4 right-3 left-3 sm:left-auto z-50 flex flex-col items-end gap-2 sm:max-w-sm pointer-events-none"></div>
+
+  <!-- MAIN WORKSPACE GRID -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- LEFT / PRIMARY WORKSPACE (7 COLS ON DESKTOP) -->
+    <div class="lg:col-span-7 flex flex-col gap-4">
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: SEQUENTIAL DESTINY WHEELS                                    -->
+      <!-- =================================================================== -->
+      <section id="panel-create" class="space-y-4">
+        <div class="bg-[#0e223d]/90 border border-slate-700/80 rounded-2xl p-3.5 sm:p-4 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-3">
+            <div class="flex-1">
+              <label for="charNameInput" class="block text-[11px] uppercase tracking-wider text-amber-400 font-bold mb-1">
+                Captain / Marine Name (Include "D." for Threat Bonus)
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="charNameInput" type="text" value="Portgas D. Vane" class="touch-target w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-sm text-white font-semibold outline-none" />
+                <button type="button" data-action="random-name" class="touch-target px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 rounded-xl text-xs font-bold border border-slate-600 shrink-0">
+                  🎲 Name
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:flex items-center gap-2">
+              <button type="button" id="btnSpinAll" data-action="spin-all" class="btn-pirate touch-target px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                ⚡ Spin All 8
+              </button>
+              <button type="button" data-action="new-character" class="touch-target px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600">
+                + New Roll
+              </button>
+            </div>
+          </div>
+
+          <!-- 8 Step Pills -->
+          <div id="stepPillsContainer" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 pt-2 border-t border-slate-800"></div>
+        </div>
+
+        <!-- Wheel Stage -->
+        <div class="bg-[#0e223d]/95 border border-amber-500/30 rounded-2xl p-4 sm:p-6 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span id="wheelStepBadge" class="text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">STEP 1 OF 8</span>
+              <h2 id="wheelTitle" class="font-cinzel text-lg sm:text-2xl font-bold text-white mt-1">Origin / Homeland</h2>
+              <p id="wheelSubtitle" class="text-xs text-slate-400">Where your journey begins across the Four Blues and Grand Line.</p>
+            </div>
+            <div id="lockedPoolBadge" class="hidden text-xs bg-red-950/80 border border-red-600/60 text-red-200 px-3 py-1.5 rounded-xl">
+              🔒 <span id="lockedCountText">0</span> claimed items locked
+            </div>
+          </div>
+
+          <div class="relative flex flex-col items-center justify-center my-2">
+            <div class="z-20 -mb-4 pointer-events-none drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">
+              <svg width="36" height="40" viewBox="0 0 36 40">
+                <polygon points="18,38 3,6 33,6" fill="#f5c451" stroke="#451a03" stroke-width="3"/>
+                <circle cx="18" cy="10" r="4" fill="#78350f"/>
+              </svg>
+            </div>
+            <div class="w-full max-w-[320px] sm:max-w-[380px] aspect-square relative flex items-center justify-center">
+              <canvas id="destinyWheelCanvas" class="w-full h-full rounded-full shadow-[0_0_40px_rgba(0,0,0,0.8)]"></canvas>
+              <button type="button" id="btnSpinWheel" data-action="spin-destiny" class="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 border-4 border-slate-950 shadow-[0_0_25px_rgba(245,196,81,0.7)] flex flex-col items-center justify-center text-slate-950 font-black active:scale-95 transition z-10">
+                <span class="font-cinzel text-sm sm:text-base leading-none">SPIN</span>
+                <span class="text-[9px] uppercase tracking-wider opacity-80 mt-0.5">Destiny</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 bg-slate-950/90 border border-slate-700/90 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex-1">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Roll Outcome</div>
+              <div id="spinResultText" class="text-base sm:text-lg font-extrabold text-amber-300">Ready to spin!</div>
+              <div id="spinResultDesc" class="text-xs text-slate-400 mt-0.5">Tap SPIN in the center or tap "Spin All 8" above.</div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-2">
+              <span id="spinResultRarity" class="hidden text-xs font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider">COMMON</span>
+              <button type="button" data-action="next-step" class="touch-target px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/50 text-xs font-bold transition">
+                Next Wheel →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: CANON CREW BUILDER & SHIP UPGRADES                           -->
+      <!-- =================================================================== -->
+      <section id="panel-crew" class="hidden space-y-4">
+        <div class="bg-[#0e223d]/95 border border-amber-500/30 rounded-2xl p-4 sm:p-6 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40">NAKAMA & FLEET SYNERGY</span>
+              <h2 class="font-cinzel text-lg sm:text-2xl font-bold text-white mt-1">Canon Crew Recruitment Wheel</h2>
+              <p class="text-xs text-slate-400">Draft up to 6 named One Piece legends to boost Fleet Power.</p>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-400">Flagship</div>
+              <div id="shipNameLabel" class="text-xs sm:text-sm font-extrabold text-amber-300">Going Caravel (+0 PWR)</div>
+            </div>
+          </div>
+
+          <!-- Role Filter -->
+          <div class="flex flex-wrap items-center gap-1.5 mb-4">
+            <button type="button" data-action="crew-filter" data-role="ALL" id="role-ALL" class="crew-role-btn touch-target px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">All Legends</button>
+            <button type="button" data-action="crew-filter" data-role="First Mate" id="role-First Mate" class="crew-role-btn touch-target px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">First Mates</button>
+            <button type="button" data-action="crew-filter" data-role="Support" id="role-Support" class="crew-role-btn touch-target px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Nav/Cook/Doc</button>
+            <button type="button" data-action="crew-filter" data-role="Combatant" id="role-Combatant" class="crew-role-btn touch-target px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Warlords & Wildcards</button>
+          </div>
+
+          <div class="relative flex flex-col items-center justify-center my-2">
+            <div class="z-20 -mb-4 pointer-events-none drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">
+              <svg width="36" height="40" viewBox="0 0 36 40">
+                <polygon points="18,38 3,6 33,6" fill="#38bdf8" stroke="#082f49" stroke-width="3"/>
+              </svg>
+            </div>
+            <div class="w-full max-w-[320px] sm:max-w-[350px] aspect-square relative flex items-center justify-center">
+              <canvas id="crewWheelCanvas" class="w-full h-full rounded-full shadow-[0_0_35px_rgba(0,0,0,0.8)]"></canvas>
+              <button type="button" id="btnSpinCrew" data-action="spin-crew" class="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-sky-300 via-blue-500 to-blue-800 border-4 border-slate-950 shadow-[0_0_25px_rgba(56,189,248,0.6)] flex flex-col items-center justify-center text-white font-black active:scale-95 transition z-10">
+                <span class="font-cinzel text-xs sm:text-sm leading-none">RECRUIT</span>
+                <span class="text-[9px] uppercase tracking-wider opacity-90 mt-0.5">Nakama</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-xs uppercase tracking-wider font-extrabold text-amber-400">Active Crew Roster (<span id="crewSlotCount">0</span>/6)</h3>
+              <span id="combinedCrewBountyLabel" class="text-xs font-bold text-slate-300">Crew Bounty: 0 ฿</span>
+            </div>
+            <div id="crewRosterGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: MULTI-STAGE SAGA VOYAGE, TRAINING & TERRITORY CLASHES        -->
+      <!-- =================================================================== -->
+      <section id="panel-voyage" class="hidden space-y-4">
+        <!-- Saga Act Progress Bar -->
+        <div class="bg-[#0e223d]/95 border border-slate-700 rounded-2xl p-3.5 sm:p-4 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Grand Line Saga Progression</span>
+            <span id="sagaRequirementHint" class="text-[11px] text-slate-300">Conquer 1 island or win 2 events to advance to Act II!</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center text-[11px] font-extrabold">
+            <div id="act-pill-1" class="py-2 px-1 rounded-lg bg-amber-500 text-slate-950">Act I: East Blue</div>
+            <div id="act-pill-2" class="py-2 px-1 rounded-lg bg-slate-900 text-slate-500 border border-slate-800">Act II: Paradise</div>
+            <div id="act-pill-3" class="py-2 px-1 rounded-lg bg-slate-900 text-slate-500 border border-slate-800">Act III: New World</div>
+            <div id="act-pill-4" class="py-2 px-1 rounded-lg bg-slate-900 text-slate-500 border border-slate-800">Act IV: Laugh Tale</div>
+          </div>
+        </div>
+
+        <!-- Sub-Mode Controls -->
+        <div class="bg-[#0e223d]/95 border border-amber-500/30 rounded-2xl p-4 sm:p-6 shadow-2xl">
+          <div class="grid grid-cols-3 gap-1.5 sm:gap-2 mb-4">
+            <button type="button" data-action="conquest-sub" data-sub="ambition" id="sub-ambition" class="conquest-sub-btn touch-target py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 text-slate-950 shadow">
+              👑 Goal
+            </button>
+            <button type="button" data-action="conquest-sub" data-sub="event" id="sub-event" class="conquest-sub-btn touch-target py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 text-slate-300">
+              🌊 Training
+            </button>
+            <button type="button" data-action="conquest-sub" data-sub="raid" id="sub-raid" class="conquest-sub-btn touch-target py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 text-slate-300">
+              ⚔️ Raid Turf
+            </button>
+          </div>
+
+          <!-- SUB-PANEL A: AMBITION & VOYAGE EVENTS -->
+          <div id="conquest-wheel-area">
+            <div class="mb-3">
+              <h2 id="conquestWheelTitle" class="font-cinzel text-lg sm:text-xl font-bold text-white">Conqueror's Ambition Wheel</h2>
+              <p id="conquestWheelDesc" class="text-xs text-slate-400">Set your supreme goal across the seas.</p>
+            </div>
+
+            <div class="relative flex flex-col items-center justify-center my-2">
+              <div class="z-20 -mb-4 pointer-events-none drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">
+                <svg width="36" height="40" viewBox="0 0 36 40">
+                  <polygon points="18,38 3,6 33,6" fill="#ef4444" stroke="#450a0a" stroke-width="3"/>
+                </svg>
+              </div>
+              <div class="w-full max-w-[320px] sm:max-w-[350px] aspect-square relative flex items-center justify-center">
+                <canvas id="conquestWheelCanvas" class="w-full h-full rounded-full shadow-[0_0_35px_rgba(0,0,0,0.8)]"></canvas>
+                <button type="button" id="btnSpinConquest" data-action="spin-conquest" class="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-red-500 via-red-600 to-red-900 border-4 border-slate-950 shadow-[0_0_25px_rgba(239,68,68,0.65)] flex flex-col items-center justify-center text-white font-black active:scale-95 transition z-10">
+                  <span class="font-cinzel text-xs sm:text-sm leading-none">SPIN</span>
+                  <span class="text-[9px] uppercase tracking-wider opacity-90 mt-0.5">Voyage</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="conquestEventResult" class="mt-3 bg-slate-950/90 border border-slate-700 rounded-xl p-3.5 text-xs sm:text-sm text-slate-200">
+              Spin to set your Conqueror Goal, or switch to <strong>Training</strong> for Haki Blooms, Devil Fruit Awakenings, Ship Upgrades & Road Poneglyphs!
+            </div>
+          </div>
+
+          <!-- SUB-PANEL B: TERRITORY RAID & DIFFICULTY BATTLE WHEEL -->
+          <div id="territory-battle-area" class="hidden space-y-4">
+            <div class="bg-slate-950/90 border border-slate-700/80 rounded-xl p-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <label for="territorySelect" class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Target Territory to Invade</label>
+                <button type="button" data-action="random-territory" class="touch-target px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold">
+                  🎲 Random Island
+                </button>
+              </div>
+              <select id="territorySelect" class="touch-target w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-white outline-none focus:border-amber-400"></select>
+            </div>
+
+            <!-- Tale of the Tape -->
+            <div class="bg-gradient-to-r from-blue-950/80 via-slate-900 to-red-950/80 border border-slate-700 rounded-xl p-3.5">
+              <div class="grid grid-cols-11 items-center gap-1.5 text-center">
+                <div class="col-span-5">
+                  <div class="text-[10px] uppercase font-bold text-sky-400">Challenger</div>
+                  <div id="vsChallengerName" class="font-cinzel text-xs sm:text-base font-black text-white truncate">Your Crew</div>
+                  <div id="vsChallengerPower" class="text-xs font-extrabold text-amber-400 mt-0.5">Power: 0</div>
+                  <div id="vsChallengerBonus" class="text-[10px] text-emerald-300 mt-0.5"></div>
+                </div>
+                <div class="col-span-1 flex flex-col items-center justify-center">
+                  <span class="font-pirate text-2xl sm:text-3xl text-red-500 drop-shadow">VS</span>
+                </div>
+                <div class="col-span-5">
+                  <div id="vsDefenderTag" class="text-[10px] uppercase font-bold text-red-400 truncate">Canon Ruler</div>
+                  <div id="vsDefenderName" class="font-cinzel text-xs sm:text-base font-black text-white truncate">Kaido</div>
+                  <div id="vsDefenderPower" class="text-xs font-extrabold text-amber-400 mt-0.5">Power: 9,350</div>
+                  <div id="vsDefenderBounty" class="text-[10px] text-slate-300 mt-0.5">4,611,100,000 ฿</div>
+                </div>
+              </div>
+
+              <div class="mt-3 pt-3 border-t border-slate-800">
+                <div class="flex justify-between text-[11px] font-bold mb-1">
+                  <span class="text-sky-300">Win Odds: <span id="winChancePct">50%</span></span>
+                  <span class="text-amber-300">Forecast: <span id="expectedDiffLabel">High Diff</span></span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden flex">
+                  <div id="winProbBar" class="bg-gradient-to-r from-sky-500 to-emerald-400 h-full transition-all duration-300" style="width: 50%"></div>
+                  <div id="lossProbBar" class="bg-gradient-to-r from-orange-600 to-red-600 h-full transition-all duration-300" style="width: 50%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Battle Resolution Wheel -->
+            <div class="relative flex flex-col items-center justify-center">
+              <div class="z-20 -mb-4 pointer-events-none drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">
+                <svg width="36" height="40" viewBox="0 0 36 40">
+                  <polygon points="18,38 3,6 33,6" fill="#f5c451" stroke="#450a0a" stroke-width="3"/>
+                </svg>
+              </div>
+              <div class="w-full max-w-[310px] sm:max-w-[330px] aspect-square relative flex items-center justify-center">
+                <canvas id="battleWheelCanvas" class="w-full h-full rounded-full shadow-[0_0_35px_rgba(220,38,38,0.45)]"></canvas>
+                <button type="button" id="btnSpinBattle" data-action="spin-battle" class="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-amber-400 via-red-600 to-red-950 border-4 border-slate-950 shadow-[0_0_25px_rgba(239,68,68,0.8)] flex flex-col items-center justify-center text-white font-black active:scale-95 transition z-10">
+                  <span class="font-cinzel text-xs sm:text-sm leading-none">CLASH!</span>
+                  <span class="text-[9px] uppercase tracking-wider opacity-90 mt-0.5">Spin Diff</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Manga Battle Broadcast -->
+            <div class="bg-slate-950 border border-amber-500/40 rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">⚔️ Den Den Mushi Battle Log</span>
+                <span id="battleDiffBadge" class="hidden text-xs font-black px-2.5 py-0.5 rounded bg-red-600 text-white">EXTREME DIFF</span>
+              </div>
+              <p id="battleNarrativeText" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Select any of the 42 islands above or tap a pin on the Live World Map to battle its ruler from Neg/No Diff up to Extreme Diff!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 4: LIVE INTERACTIVE 42-ISLAND GLOBAL WORLD MAP                  -->
+      <!-- =================================================================== -->
+      <section id="panel-map" class="hidden space-y-4">
+        <div class="bg-[#0e223d]/95 border border-amber-500/30 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-cinzel text-lg sm:text-2xl font-bold text-white">Live Global Sea Chart (42 Islands)</h2>
+              <p class="text-xs text-slate-400">Tap any sea tab to zoom in, then tap any island pin to inspect & invade!</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-bold">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span> Canon</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Player</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Yours</span>
+            </div>
+          </div>
+
+          <!-- Sea Sector Zoom / Filter Tabs -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-slate-950/80 p-2 rounded-xl border border-slate-800">
+            <button type="button" data-action="map-sea" data-sea="ALL" id="sea-tab-ALL" class="map-sea-btn touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 shadow">🌐 All Seas (42)</button>
+            <button type="button" data-action="map-sea" data-sea="East Blue" id="sea-tab-East Blue" class="map-sea-btn touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">East Blue (7)</button>
+            <button type="button" data-action="map-sea" data-sea="West Blue" id="sea-tab-West Blue" class="map-sea-btn touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">West Blue (6)</button>
+            <button type="button" data-action="map-sea" data-sea="North Blue" id="sea-tab-North Blue" class="map-sea-btn touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">North Blue (6)</button>
+            <button type="button" data-action="map-sea" data-sea="South Blue" id="sea-tab-South Blue" class="map-sea-btn touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">South Blue (6)</button>
+            <button type="button" data-action="map-sea" data-sea="Paradise" id="sea-tab-Paradise" class="map-sea-btn touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Paradise (9)</button>
+            <button type="button" data-action="map-sea" data-sea="New World" id="sea-tab-New World" class="map-sea-btn touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">New World (8)</button>
+          </div>
+
+          <!-- Interactive SVG Nautical World Map -->
+          <div class="relative bg-[#051224] border-2 border-amber-500/40 rounded-2xl overflow-hidden shadow-inner">
+            <svg id="grandLineSvgMap" viewBox="0 0 960 520" class="w-full h-auto block select-none">
+              <defs>
+                <radialGradient id="seaGrad" cx="50%" cy="50%" r="70%">
+                  <stop offset="0%" stop-color="#0d294d"/>
+                  <stop offset="100%" stop-color="#040d1a"/>
+                </radialGradient>
+                <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(245,196,81,0.06)" stroke-width="1"/>
+                </pattern>
+              </defs>
+
+              <rect width="960" height="520" fill="url(#seaGrad)"/>
+              <rect width="960" height="520" fill="url(#gridPattern)"/>
+
+              <!-- Calm Belts & Grand Line Sea Lane -->
+              <rect x="0" y="190" width="960" height="140" fill="rgba(14, 116, 144, 0.14)"/>
+              <line x1="0" y1="190" x2="960" y2="190" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6,6" opacity="0.45"/>
+              <line x1="0" y1="330" x2="960" y2="330" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6,6" opacity="0.45"/>
+
+              <!-- Red Line Continent -->
+              <path d="M 465 0 L 495 0 L 495 520 L 465 520 Z" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.5" opacity="0.85"/>
+              <text x="480" y="505" fill="#fca5a5" font-size="9" font-weight="800" text-anchor="middle" letter-spacing="2">RED LINE</text>
+
+              <!-- Sea Quadrant Labels -->
+              <text x="230" y="42" fill="rgba(148,163,184,0.38)" font-family="Cinzel" font-size="18" font-weight="900" text-anchor="middle">NORTH BLUE</text>
+              <text x="730" y="42" fill="rgba(148,163,184,0.38)" font-family="Cinzel" font-size="18" font-weight="900" text-anchor="middle">EAST BLUE</text>
+              <text x="230" y="485" fill="rgba(148,163,184,0.38)" font-family="Cinzel" font-size="18" font-weight="900" text-anchor="middle">WEST BLUE</text>
+              <text x="730" y="485" fill="rgba(148,163,184,0.38)" font-family="Cinzel" font-size="18" font-weight="900" text-anchor="middle">SOUTH BLUE</text>
+
+              <text x="230" y="207" fill="rgba(56,189,248,0.55)" font-size="10" font-weight="800" text-anchor="middle" letter-spacing="3">PARADISE (GRAND LINE FIRST HALF)</text>
+              <text x="730" y="207" fill="rgba(245,196,81,0.65)" font-size="10" font-weight="800" text-anchor="middle" letter-spacing="3">THE NEW WORLD</text>
+
+              <!-- Territory Nodes Layer -->
+              <g id="mapNodesLayer"></g>
+            </svg>
+          </div>
+
+          <!-- Selected Island Inspector Card -->
+          <div id="mapInspectorCard" class="bg-slate-950/95 border border-amber-500/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="inspSeaBadge" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-700/60">New World</span>
+                <span id="inspPoneglyphBadge" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded bg-red-950 text-red-300 border border-red-700/60">🟥 Holds Road Poneglyph</span>
+              </div>
+              <h3 id="inspIslandName" class="font-cinzel text-lg sm:text-xl font-black text-white mt-1">Wano Country (Onigashima)</h3>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Current Ruler: <strong id="inspRulerName" class="text-amber-300">Kaido of the Beasts</strong> (<span id="inspRulerTitle">Strongest Creature</span>)
+              </p>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Defense Power: <strong id="inspPower" class="text-white">9,350</strong> • Ruler Bounty: <strong id="inspBounty" class="text-amber-400">4,611,100,000 ฿</strong>
+              </p>
+            </div>
+            <button type="button" id="btnInvadeInspected" data-action="invade-inspected" class="btn-crimson touch-target px-5 py-3 rounded-xl text-xs sm:text-sm shrink-0">
+              ⚔️ Invade This Territory
+            </button>
+          </div>
+
+          <!-- Regional Sea Hegemony & Supremacy Tracker -->
+          <div class="bg-slate-950/95 border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">👑 Regional Sea Hegemony (Conquer All Islands in a Sea)</h3>
+              <span id="hegemonyCountBadge" class="text-[11px] font-bold text-emerald-400">0 / 6 Seas Dominated</span>
+            </div>
+            <div id="regionalHegemonyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 5: GLOBAL LEADERBOARD & WORLD CHRONICLE                         -->
+      <!-- =================================================================== -->
+      <section id="panel-leaderboard" class="hidden space-y-4">
+        <div class="bg-[#0e223d]/95 border border-amber-500/30 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-cinzel text-lg sm:text-2xl font-bold text-white">World Power & Bounty Leaderboard</h2>
+              <p class="text-xs text-slate-400">Live rankings of Canon Legends and Player-Created Emperors & Admirals.</p>
+            </div>
+            <!-- Leaderboard Filter -->
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-action="lb-filter" data-filter="ALL" id="lb-ALL" class="lb-filter-btn touch-target px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">All</button>
+              <button type="button" data-action="lb-filter" data-filter="PLAYER" id="lb-PLAYER" class="lb-filter-btn touch-target px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Players</button>
+              <button type="button" data-action="lb-filter" data-filter="PIRATE" id="lb-PIRATE" class="lb-filter-btn touch-target px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Pirates</button>
+              <button type="button" data-action="lb-filter" data-filter="MARINE" id="lb-MARINE" class="lb-filter-btn touch-target px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Marines</button>
+            </div>
+          </div>
+
+          <!-- Leaderboard Table -->
+          <div class="overflow-x-auto bg-slate-950/90 border border-slate-800 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400 uppercase text-[10px] tracking-wider">
+                  <th class="py-2.5 px-3">Rank</th>
+                  <th class="py-2.5 px-3">Legend / Title</th>
+                  <th class="py-2.5 px-3">Power</th>
+                  <th class="py-2.5 px-3">Turf</th>
+                  <th class="py-2.5 px-3 text-right">Bounty (฿)</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardTableBody" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+
+          <!-- World Chronicle & Claimed Items Log -->
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">📜 World Chronicle & Claimed Unique Artifacts</h3>
+            <div id="chronicleHistoryList" class="space-y-2 max-h-56 overflow-y-auto text-xs text-slate-300">
+              <p class="text-slate-500 italic">No legends recorded yet. Save your character or conquer islands to write history!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT COLUMN: LIVE WANTED / CROSS GUILD POSTER (5 COLS ON DESKTOP) -->
+    <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-3">
+      <div id="wantedPosterCard" class="wanted-poster rounded-lg p-4 sm:p-6 transition-all duration-300 select-none">
+        <div class="text-center border-b-2 border-current pb-2 mb-3">
+          <div id="posterTopTag" class="text-[10px] font-extrabold tracking-[0.35em] uppercase opacity-80">WORLD GOVERNMENT</div>
+          <h2 id="posterMainHeader" class="font-pirate text-4xl sm:text-6xl leading-none tracking-widest mt-0.5">WANTED</h2>
+          <div id="posterSubHeader" class="text-xs sm:text-sm font-cinzel font-black tracking-[0.28em] mt-1">DEAD OR ALIVE</div>
+        </div>
+
+        <!-- Portrait / Emblem -->
+        <div class="poster-frame bg-[#22160c]/10 aspect-[16/9] mb-3 relative overflow-hidden flex flex-col items-center justify-center p-3 text-center">
+          <div class="absolute top-2 left-2 bg-black/80 text-amber-300 px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wider">
+            PWR: <span id="posterPowerRating">0</span>
+          </div>
+          <div id="posterRankBadge" class="absolute top-2 right-2 bg-red-900/95 text-amber-100 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider">
+            ROOKIE
+          </div>
+
+          <div class="my-1">
+            <svg class="w-12 h-12 sm:w-16 sm:h-16 opacity-85" viewBox="0 0 64 64" fill="currentColor">
+              <path d="M32 6C19.85 6 10 15.85 10 28c0 7.5 3.76 14.12 9.5 18.08L18 56h28l-1.5-9.92C50.24 42.12 54 35.5 54 28c0-12.15-9.85-22-22-22zm-8 24a4 4 0 110-8 4 4 0 010 8zm16 0a4 4 0 110-8 4 4 0 010 8zm-11 11h6v5h-6v-5z"/>
+              <path d="M8 50l48-36M56 50L8 14" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+            </svg>
+          </div>
+
+          <div id="posterEpithet" class="font-cinzel text-xs sm:text-sm font-black uppercase tracking-widest px-2 py-0.5 bg-current/10 rounded">
+            "THE UNCHARTED ROOKIE"
+          </div>
+        </div>
+
+        <!-- Character Name & Dream -->
+        <div class="text-center mb-2">
+          <div id="posterCharName" class="font-cinzel text-xl sm:text-3xl font-black uppercase tracking-wider leading-tight break-words">
+            PORTGAS D. VANE
+          </div>
+          <div id="posterConquerorGoal" class="text-[11px] font-bold italic opacity-80 mt-0.5">
+            Dream: Spin Conqueror Goal in Tab 3
+          </div>
+        </div>
+
+        <!-- Bounty Display -->
+        <div class="border-y-2 border-current py-2 my-2 text-center">
+          <div id="crossGuildSymbols" class="hidden text-xl sm:text-2xl font-black tracking-widest text-amber-600 drop-shadow-sm mb-0.5">★</div>
+          <div class="flex items-center justify-center gap-1.5">
+            <span class="font-pirate text-2xl sm:text-3xl">฿</span>
+            <span id="posterBountyValue" class="font-cinzel text-2xl sm:text-3xl font-black tracking-tight">0</span>
+            <span class="text-xs font-black self-end mb-1">-</span>
+          </div>
+        </div>
+
+        <!-- Attributes Grid -->
+        <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] sm:text-xs font-semibold mt-2.5">
+          <div class="border-b border-current/20 pb-1">
+            <span class="opacity-70 uppercase text-[10px] block">Origin & Race</span>
+            <span id="attrOriginRace" class="font-bold">—</span>
+          </div>
+          <div class="border-b border-current/20 pb-1">
+            <span class="opacity-70 uppercase text-[10px] block">Affiliation</span>
+            <span id="attrAffiliation" class="font-bold">—</span>
+          </div>
+          <div class="border-b border-current/20 pb-1 col-span-2">
+            <span class="opacity-70 uppercase text-[10px] block">Devil Fruit & Awakening</span>
+            <span id="attrDevilFruit" class="font-bold">—</span>
+          </div>
+          <div class="border-b border-current/20 pb-1 col-span-2">
+            <span class="opacity-70 uppercase text-[10px] block">Haki & Mastery</span>
+            <span id="attrHaki" class="font-bold">—</span>
+          </div>
+          <div class="border-b border-current/20 pb-1">
+            <span class="opacity-70 uppercase text-[10px] block">Weapon / Style</span>
+            <span id="attrWeapon" class="font-bold">—</span>
+          </div>
+          <div class="border-b border-current/20 pb-1">
+            <span class="opacity-70 uppercase text-[10px] block">Physical Tier</span>
+            <span id="attrStats" class="font-bold">—</span>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-3 pt-2 border-t border-current/30 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider opacity-85">
+          <span>Crew: <span id="posterCrewSummary">0/6 Nakama</span></span>
+          <span>Turf: <span id="posterIslandCount">0</span>/42</span>
+          <span id="posterMarineSeal">MARINE HQ</span>
+        </div>
+      </div>
+
+      <!-- Action Bar Under Poster -->
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-action="save-chronicle" class="btn-pirate touch-target py-3 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
+          📜 Save to Leaderboard
+        </button>
+        <button type="button" data-action="switch-tab" data-tab="map" class="touch-target py-3 px-3 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 flex items-center justify-center gap-1.5">
+          🗺️ Open Live Map
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- RESET ERA MODAL -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0e223d] border-2 border-amber-500/60 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="font-cinzel text-xl font-bold text-amber-400">Reset Ongoing World Era?</h3>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        This will restore all 42 islands to their canon rulers, release all claimed Devil Fruits & Meito blades, and clear saved player legends from the Leaderboard.
+      </p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" data-action="close-reset" class="touch-target px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">Cancel</button>
+        <button type="button" data-action="confirm-reset" class="btn-crimson touch-target px-4 py-2 rounded-xl text-xs font-bold">Yes, Reset Era</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE / EXPORT / IMPORT WORLD JSON MODAL -->
+  <div id="shareWorldModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0e223d] border-2 border-sky-500/60 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-cinzel text-lg sm:text-xl font-bold text-sky-300">Share or Import Ongoing World Save</h3>
+        <button type="button" data-action="close-share" class="touch-target px-2 text-slate-400 hover:text-white font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Copy your Ongoing World code to send to friends, or paste a friend's World Save code below to load their conquered islands and Leaderboard!
+      </p>
+      <textarea id="worldJsonTextarea" rows="5" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs font-mono text-amber-200 outline-none focus:border-sky-400"></textarea>
+      <div class="flex flex-wrap justify-between gap-2">
+        <button type="button" data-action="copy-world" class="touch-target px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold">
+          📋 Copy World Code
+        </button>
+        <button type="button" data-action="import-world" class="btn-pirate touch-target px-4 py-2 rounded-xl text-xs">
+          📥 Load Pasted Code
+        </button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/**
+ * ============================================================================
+ * ONE PIECE: GRAND LINE DESTINY, SAGA VOYAGE & 42-ISLAND TERRITORY CONQUEST
+ * Mobile-First Touch-Safe Event Delegation Engine
+ * ============================================================================
+ */
+
+// --- 1. SEQUENTIAL DESTINY WHEELS DATA ---
+const WHEEL_STEPS = [
+  {
+    id: 'origin',
+    title: 'Origin / Homeland',
+    subtitle: 'Where your journey begins across the Four Blues and Grand Line.',
+    items: [
+      { name: 'East Blue', weight: 16, rarity: 'Common', power: 120, epithet: 'East Blue', desc: 'The weakest sea, yet birthplace of the Pirate King.' },
+      { name: 'West Blue', weight: 13, rarity: 'Common', power: 180, epithet: 'West Blue', desc: 'Land of mobsters, Ohara scholars, and fierce outlaws.' },
+      { name: 'North Blue', weight: 13, rarity: 'Common', power: 180, epithet: 'North Blue', desc: 'Birthplace of Germa, Law, and Mont Blanc Noland.' },
+      { name: 'South Blue', weight: 13, rarity: 'Common', power: 180, epithet: 'South Blue', desc: 'Home of Ace, Kid, and master shipwrights.' },
+      { name: 'Paradise (Grand Line)', weight: 12, rarity: 'Uncommon', power: 260, epithet: 'Grand Line', desc: 'Hardened by unpredictable magnetic islands and pirates.' },
+      { name: 'Alabasta', weight: 9, rarity: 'Uncommon', power: 230, epithet: 'Desert', desc: 'Ancient desert kingdom tied to Pluton and the Void Century.' },
+      { name: 'Water 7', weight: 9, rarity: 'Uncommon', power: 240, epithet: 'Shipwright', desc: 'City of water and the world’s finest shipbuilders.' },
+      { name: 'Drum Island', weight: 8, rarity: 'Uncommon', power: 220, epithet: 'Winter', desc: 'Snow-covered land of elite doctors and resilience.' },
+      { name: 'Skypiea / Birka', weight: 7, rarity: 'Rare', power: 350, epithet: 'Sky', desc: '10,000 meters above the Blue Sea, versed in Mantra.' },
+      { name: 'Fish-Man Island', weight: 7, rarity: 'Rare', power: 370, epithet: 'Deep Sea', desc: 'Undersea paradise beneath the Red Line.' },
+      { name: 'Dressrosa', weight: 7, rarity: 'Rare', power: 340, epithet: 'Colosseum', desc: 'Land of passion, gladiators, and royal intrigue.' },
+      { name: 'Sabaody Archipelago', weight: 7, rarity: 'Rare', power: 350, epithet: 'Supernova', desc: 'Gateway to the New World where rookies collide.' },
+      { name: 'Zou (Mokomo Dukedom)', weight: 6, rarity: 'Rare', power: 420, epithet: 'Phantom', desc: 'Atop the millennium-old elephant Zunesha.' },
+      { name: 'Amazon Lily', weight: 6, rarity: 'Rare', power: 430, epithet: 'Kuja', desc: 'Warrior island where even basic arrows carry Haki.' },
+      { name: 'Germa Kingdom', weight: 5, rarity: 'Rare', power: 450, epithet: 'Science', desc: 'Seafaring kingdom of genetic engineering and Raid Suits.' },
+      { name: 'New World', weight: 7, rarity: 'Rare', power: 500, epithet: 'New World', desc: 'The second half of the Grand Line ruled by the Yonko.' },
+      { name: 'Wano Country', weight: 5, rarity: 'Legendary', power: 600, epithet: 'Wano', desc: 'Closed land of master samurai and Seastone craftsmen.' },
+      { name: 'Elbaph', weight: 4, rarity: 'Legendary', power: 640, epithet: 'Warland', desc: 'Mightiest warrior nation in the world.' },
+      { name: 'Egghead Island', weight: 4, rarity: 'Legendary', power: 580, epithet: 'Future', desc: 'Island 500 years in the future under Dr. Vegapunk.' },
+      { name: 'God Valley', weight: 3, rarity: 'Mythical', power: 780, epithet: 'Calamity', desc: 'The vanished island where Rocks, Roger, and Garp clashed.' }
+    ]
+  },
+  {
+    id: 'race',
+    title: 'Race / Lineage',
+    subtitle: 'Your biological heritage and innate racial traits.',
+    items: [
+      { name: 'Human', weight: 32, rarity: 'Common', power: 200, desc: 'Boundless ambition and adaptability.' },
+      { name: 'Fish-Man', weight: 12, rarity: 'Uncommon', power: 460, desc: '10x stronger than humans on land; unmatched in water.' },
+      { name: 'Mink (Sulong)', weight: 10, rarity: 'Uncommon', power: 490, desc: 'Born warriors wielding Electro and Full Moon Sulong.' },
+      { name: 'Longarm / Longleg Tribe', weight: 9, rarity: 'Uncommon', power: 330, desc: 'Distinctive limb reach ideal for martial arts.' },
+      { name: 'Sky Islander', weight: 8, rarity: 'Uncommon', power: 320, desc: 'Winged inhabitants adapted to high-altitude combat.' },
+      { name: 'Mermaid / Merman', weight: 7, rarity: 'Rare', power: 410, desc: 'Fastest swimmers in the ocean; can communicate with fish.' },
+      { name: 'Snakeneck Tribe', weight: 6, rarity: 'Rare', power: 350, desc: 'Flexible, towering fighters of the Grand Line.' },
+      { name: 'Tontatta (Dwarf)', weight: 6, rarity: 'Rare', power: 390, desc: 'Tiny size paired with astonishing physical strength.' },
+      { name: 'Cyborg (Vegapunk Tech)', weight: 6, rarity: 'Rare', power: 600, desc: 'Steel-plated body armed with lasers and cola boosters.' },
+      { name: 'Giant', weight: 5, rarity: 'Legendary', power: 780, desc: 'Colossal warriors capable of devastating Ikoku Sovereignty.' },
+      { name: 'Oni (Kaido Lineage)', weight: 4, rarity: 'Legendary', power: 900, desc: 'Horned powerhouse with monstrous natural durability.' },
+      { name: 'Three-Eye Tribe', weight: 3, rarity: 'Mythical', power: 680, poneglyph: true, desc: 'Capable of awakening the Voice of All Things to read Poneglyphs!' },
+      { name: 'Buccaneer', weight: 3, rarity: 'Mythical', power: 940, desc: 'Legendary bloodline carrying giant strength and indomitable will.' },
+      { name: 'Lunarian', weight: 3, rarity: 'Mythical', power: 1000, desc: 'Gods of the Red Line; near-invincible when back flames burn.' },
+      { name: 'Ancient Giant', weight: 2, rarity: 'Mythical', power: 960, desc: 'Continent-pulling titans of Oars’ bloodline.' }
+    ]
+  },
+  {
+    id: 'affiliation',
+    title: 'Affiliation & Rank',
+    subtitle: 'Your allegiance on the seas (Marines get Cross Guild posters!).',
+    items: [
+      { name: 'Pirate Captain', weight: 26, rarity: 'Common', power: 360, isMarine: false, desc: 'Commander of your own pirate crew chasing freedom.' },
+      { name: 'Pirate Supernova', weight: 14, rarity: 'Uncommon', power: 560, isMarine: false, desc: 'Notorious rookie captain making waves in the Grand Line.' },
+      { name: 'Bounty Hunter', weight: 10, rarity: 'Uncommon', power: 410, isMarine: false, desc: 'Lone wolf hunting high-bounty pirate heads.' },
+      { name: 'Marine Vice Admiral', weight: 10, rarity: 'Rare', power: 700, isMarine: true, desc: 'Buster Call commander and Haki-wielding Navy officer.' },
+      { name: 'Revolutionary Commander', weight: 9, rarity: 'Rare', power: 740, isMarine: false, threatMult: 1.2, desc: 'Dragon’s elite fighting directly against the Celestial Dragons.' },
+      { name: 'Warlord / Cross Guild Officer', weight: 9, rarity: 'Rare', power: 800, isMarine: false, threatMult: 1.35, desc: 'World-renowned powerhouse feared by Marines and pirates alike.' },
+      { name: 'Cipher Pol (CP0 Agent)', weight: 7, rarity: 'Rare', power: 760, isMarine: true, desc: 'Masked intelligence assassin serving Mary Geoise.' },
+      { name: 'Marine Admiral', weight: 6, rarity: 'Legendary', power: 1180, isMarine: true, desc: 'The World Government’s Greatest Military Power.' },
+      { name: 'Holy Knight (God’s Knight)', weight: 4, rarity: 'Legendary', power: 1120, isMarine: true, desc: 'Supreme enforcer of the Celestial Dragons in Mary Geoise.' },
+      { name: 'Yonko Candidate', weight: 5, rarity: 'Mythical', power: 1280, isMarine: false, desc: 'Ruler of the New World seas rivaling the Four Emperors.' }
+    ]
+  },
+  {
+    id: 'haki',
+    title: 'Haki Unlock & Mastery',
+    subtitle: 'Ambition made manifest—the ultimate equalizer on the Grand Line.',
+    items: [
+      { name: 'No Haki', weight: 12, rarity: 'Common', power: 0, conq: false, desc: 'Relies purely on physical might, weapons, or Devil Fruit.' },
+      { name: 'Observation Haki (Basic)', weight: 18, rarity: 'Common', power: 360, conq: false, desc: 'Sense presence, intent, and incoming attacks.' },
+      { name: 'Armament Haki (Basic)', weight: 18, rarity: 'Common', power: 420, conq: false, desc: 'Invisible armor capable of striking Logia users.' },
+      { name: 'Armament + Observation (Proficient)', weight: 20, rarity: 'Uncommon', power: 880, conq: false, desc: 'Hardened black coating and sharp combat instincts.' },
+      { name: 'Advanced Observation (Future Sight)', weight: 9, rarity: 'Rare', power: 1280, conq: false, desc: 'See several seconds into the future like Katakuri & Shanks.' },
+      { name: 'Advanced Armament (Internal Destruction)', weight: 9, rarity: 'Rare', power: 1340, conq: false, desc: 'Ryou flow that destroys targets from the inside out.' },
+      { name: 'All 3 Haki Types (Conqueror’s Haki)', weight: 8, rarity: 'Legendary', power: 1900, conq: true, desc: 'Chosen by the heavens to stand above others!' },
+      { name: 'Supreme Pinnacle (ACoC + Future Sight)', weight: 6, rarity: 'Mythical', power: 2700, conq: true, desc: 'Sky-splitting Conqueror’s Coating on par with Roger, Shanks & Kaido!' }
+    ]
+  },
+  {
+    id: 'fruit',
+    title: 'Devil Fruit',
+    subtitle: 'Incarnations of the Sea Devil—locked once claimed in Ongoing World Mode!',
+    uniquePool: true,
+    items: [
+      { name: 'No Devil Fruit (Pure Swimmer)', weight: 28, rarity: 'Common', power: 360, type: 'None', epithet: 'Haki Master', desc: 'Immune to sea water weakness; pure Haki & skill.' },
+      { name: 'Bara-Bara no Mi (Chop-Chop)', weight: 5, rarity: 'Common', power: 430, type: 'Paramecia', epithet: 'Split', desc: 'Immune to all slashing attacks; body splits freely.' },
+      { name: 'Bomu-Bomu no Mi (Bomb-Bomb)', weight: 5, rarity: 'Common', power: 460, type: 'Paramecia', epithet: 'Detonator', desc: 'Turn any part of your body into an explosion.' },
+      { name: 'Bari-Bari no Mi (Barrier-Barrier)', weight: 5, rarity: 'Uncommon', power: 690, type: 'Paramecia', epithet: 'Iron Wall', desc: 'Generate unbreakable barriers that even Oden couldn’t cut.' },
+      { name: 'Hana-Hana no Mi (Flower-Flower)', weight: 5, rarity: 'Uncommon', power: 660, type: 'Paramecia', epithet: 'Devil Child', desc: 'Sprout limbs anywhere to grapple and overwhelm foes.' },
+      { name: 'Doku-Doku no Mi (Venom-Venom)', weight: 4, rarity: 'Rare', power: 940, type: 'Paramecia', epithet: 'Venom Demon', desc: 'Deadly hydra toxins capable of melting stone and flesh.' },
+      { name: 'Paw-Paw Fruit (Nikyu-Nikyu)', weight: 4, rarity: 'Rare', power: 1060, type: 'Paramecia', epithet: 'Tyrant', desc: 'Repel anything at light speed—including pain and air.' },
+      { name: 'Ito-Ito no Mi (String-String)', weight: 4.5, rarity: 'Rare', power: 1100, type: 'Paramecia', epithet: 'Heavenly Demon', desc: 'Razor strings, sky-walking on clouds, Parasite control & Birdcage.' },
+      { name: 'Mochi-Mochi no Mi (Special Paramecia)', weight: 4, rarity: 'Rare', power: 1120, type: 'Paramecia', epithet: 'Sweet Commander', desc: 'Logia-like body morphing combined with sticky power.' },
+      { name: 'Zushi-Zushi no Mi (Gravity)', weight: 3.5, rarity: 'Legendary', power: 1300, type: 'Paramecia', epithet: 'Gravity Blade', desc: 'Summon meteors from space and crush foes with gravity.' },
+      { name: 'Soul-Soul Fruit (Soru-Soru)', weight: 3.5, rarity: 'Legendary', power: 1340, type: 'Paramecia', threatFruit: true, epithet: 'Soul Emperor', desc: 'Extract lifespans and command elemental Homies.' },
+      { name: 'Ope-Ope no Mi (Op-Op)', weight: 3, rarity: 'Mythical', power: 1550, type: 'Paramecia', threatFruit: true, epithet: 'Surgeon of Death', desc: 'Ultimate spatial ROOM manipulation & Perpetual Youth surgery.' },
+      { name: 'Gura-Gura no Mi (Tremor-Tremor)', weight: 2.5, rarity: 'Mythical', power: 1680, type: 'Paramecia', threatFruit: true, epithet: 'Earthquake', desc: 'Power to shatter the air, tilt oceans, and destroy the world.' },
+      { name: 'Suna-Suna no Mi (Sand)', weight: 3, rarity: 'Rare', power: 1020, type: 'Logia', epithet: 'Desert King', desc: 'Logia sand intangibility, moisture drain, and desert storms.' },
+      { name: 'Mera-Mera no Mi (Flame-Flame)', weight: 3, rarity: 'Legendary', power: 1220, type: 'Logia', epithet: 'Fire Fist', desc: 'Become roaring fire capable of incinerating entire fleets.' },
+      { name: 'Hie-Hie no Mi (Ice-Ice)', weight: 2.8, rarity: 'Legendary', power: 1340, type: 'Logia', epithet: 'Ice Age', desc: 'Freeze oceans solid in an instant.' },
+      { name: 'Goro-Goro no Mi (Lightning)', weight: 2.8, rarity: 'Legendary', power: 1360, type: 'Logia', epithet: 'Thunder God', desc: '200-million-volt lightning speed and island-destroying Raigo.' },
+      { name: 'Pika-Pika no Mi (Glint-Light)', weight: 2.5, rarity: 'Mythical', power: 1480, type: 'Logia', epithet: 'Light Speed', desc: 'Move and kick at the speed of light.' },
+      { name: 'Magu-Magu no Mi (Magma-Magma)', weight: 2.5, rarity: 'Mythical', power: 1580, type: 'Logia', epithet: 'Red Dog', desc: 'Highest offensive Logia power; burns even fire itself.' },
+      { name: 'Yami-Yami no Mi (Darkness)', weight: 2.5, rarity: 'Mythical', power: 1560, type: 'Logia', threatFruit: true, epithet: 'Black Vortex', desc: 'Infinite gravity black hole that nullifies other Devil Fruits!' },
+      { name: 'Cat-Cat Fruit: Model Leopard', weight: 4.5, rarity: 'Uncommon', power: 780, type: 'Zoan', epithet: 'Massacre Weapon', desc: 'Carnivorous Zoan boosting speed and Rokushiki lethality.' },
+      { name: 'Ancient Zoan: Pteranodon', weight: 3.5, rarity: 'Rare', power: 1080, type: 'Ancient Zoan', epithet: 'Wildfire', desc: 'Supersonic aerial dinosaur durability and beak attacks.' },
+      { name: 'Ancient Zoan: Mammoth / Spinosaurus', weight: 3.5, rarity: 'Rare', power: 1060, type: 'Ancient Zoan', epithet: 'Calamity', desc: 'Prehistoric titan toughness and crushing strength.' },
+      { name: 'Mythical Zoan: Phoenix', weight: 2.5, rarity: 'Mythical', power: 1520, type: 'Mythical Zoan', epithet: 'Blue Flame', desc: 'Regenerating blue flames of resurrection and flight.' },
+      { name: 'Mythical Zoan: Okuchi-no-Makami', weight: 2.3, rarity: 'Mythical', power: 1460, type: 'Mythical Zoan', epithet: 'Guardian Deity', desc: 'Sacred wolf deity wielding freezing ice breath.' },
+      { name: 'Mythical Zoan: Azure Dragon', weight: 2, rarity: 'Mythical', power: 1700, type: 'Mythical Zoan', epithet: 'King of Beasts', desc: 'Bolo Breath, Flame Clouds, Dragon Twister & impenetrable scales.' },
+      { name: 'Hito-Hito no Mi, Model: Nika', weight: 1.8, rarity: 'Mythical', power: 1780, type: 'Mythical Zoan', threatFruit: true, epithet: 'Sun God', desc: 'The Warrior of Liberation—rubber body limited only by imagination!' }
+    ]
+  },
+  {
+    id: 'awakening',
+    title: 'Devil Fruit Awakening',
+    subtitle: 'When your mind and body catch up to your Devil Fruit’s true potential.',
+    items: [
+      { name: 'Unawakened Mastery', weight: 76, rarity: 'Common', power: 120, desc: 'Standard mastery of your Devil Fruit abilities.' },
+      { name: 'Awakened Fruit!', weight: 24, rarity: 'Mythical', power: 880, desc: 'Environment conversion, Birdcage/Parasite Strings, K-Room, or Hagoromo clouds!' }
+    ]
+  },
+  {
+    id: 'weapon',
+    title: 'Weapon, Meito Blade & Style',
+    subtitle: 'Supreme Grade Blades, String-String Gear, Tech & Martial Arts.',
+    uniquePool: true,
+    items: [
+      { name: 'Brawling / Pure Fruit Combat', weight: 16, rarity: 'Common', power: 260, unique: false, desc: 'Relies on fists, kicks, and raw Devil Fruit force.' },
+      { name: 'Dual Flintlocks & Seastone Bullets', weight: 12, rarity: 'Common', power: 340, unique: false, desc: 'Deadly marksman armed with Logia-piercing Seastone rounds.' },
+      { name: 'Rokushiki (Six Powers)', weight: 12, rarity: 'Uncommon', power: 540, unique: false, desc: 'Soru, Geppo, Tekkai, Shigan, Rankyaku & Rokuogan.' },
+      { name: 'Fish-Man Karate & Jujutsu', weight: 11, rarity: 'Uncommon', power: 580, unique: false, desc: 'Shockwaves that manipulate water in the air and opponent’s body.' },
+      { name: 'Black Leg Style (Ifrit Jambe)', weight: 10, rarity: 'Rare', power: 720, unique: false, desc: 'Blue-hot plasma kicks moving at blinding speed.' },
+      { name: 'Santoryu (Three-Sword Style)', weight: 9, rarity: 'Rare', power: 780, unique: false, desc: 'Ashura demon-spirit swordsmanship.' },
+      { name: 'String-String & Goshikito Mastery', weight: 7, rarity: 'Rare', power: 840, unique: false, desc: 'Five-Color Strings, Overheat whip, Black Knight clone & Birdcage!' },
+      { name: 'Sorcery Clima-Tact (with Zeus)', weight: 6, rarity: 'Rare', power: 760, unique: false, desc: 'Weather-controlling staff boosted by a Yonko’s thundercloud Homie.' },
+      { name: 'Germa Raid Suit & Exoskeleton', weight: 6, rarity: 'Rare', power: 860, unique: false, desc: 'Invisibility, accelerated boosters, and bulletproof cape.' },
+      { name: 'Great Grade: Enma', weight: 3.5, rarity: 'Legendary', power: 1040, unique: true, desc: 'Oden’s legendary blade that draws out the wielder’s Conqueror’s Haki.' },
+      { name: 'Great Grade: Wado Ichimonji / Shusui', weight: 3.5, rarity: 'Legendary', power: 980, unique: true, desc: 'Master-forged katana tempered through countless battles.' },
+      { name: 'Supreme Grade: Gryphon (Saber)', weight: 1.5, rarity: 'Mythical', power: 1320, unique: true, desc: 'Shanks’ Supreme Grade saber built for Divine Departure.' },
+      { name: 'Supreme Grade: Murakumogiri', weight: 1.5, rarity: 'Mythical', power: 1340, unique: true, desc: 'Whitebeard’s colossal Supreme Grade naginata.' },
+      { name: 'Supreme Grade: Yoru (Black Blade)', weight: 1.2, rarity: 'Mythical', power: 1420, unique: true, desc: 'Dracule Mihawk’s unrivaled Supreme Grade Black Blade.' }
+    ]
+  },
+  {
+    id: 'stats',
+    title: 'Base Physical Stats',
+    subtitle: 'Strength, Speed, Durability, and Combat IQ.',
+    items: [
+      { name: 'Grand Line Veteran', weight: 28, rarity: 'Common', power: 480, desc: 'Solid combat conditioning capable of surviving Paradise.' },
+      { name: 'Supernova Prodigy', weight: 28, rarity: 'Uncommon', power: 950, desc: 'Explosive physicals rivaling the Worst Generation.' },
+      { name: 'Yonko Commander Tier', weight: 22, rarity: 'Rare', power: 1550, desc: 'Capable of clashing with Admirals and First Mates.' },
+      { name: 'Admiral / Emperor Physique', weight: 14, rarity: 'Legendary', power: 2250, desc: 'Freak-of-nature stamina able to fight for 10 days straight.' },
+      { name: 'Pirate King / Rocks Pinnacle', weight: 8, rarity: 'Mythical', power: 2950, desc: 'Peak physical ceiling of the One Piece world!' }
+    ]
+  }
+];
+
+// --- 2. CANON CREW CHARACTERS ---
+const CANON_CREW_POOL = [
+  { name: 'Roronoa Zoro', role: 'First Mate', rarity: 'Mythical', power: 2500, bounty: 1111000000, fruit: null, weapon: 'Great Grade: Enma', title: 'King of Hell' },
+  { name: 'Silvers Rayleigh', role: 'First Mate', rarity: 'Mythical', power: 2700, bounty: 2500000000, fruit: null, weapon: null, title: 'Dark King' },
+  { name: 'Ben Beckman', role: 'First Mate', rarity: 'Legendary', power: 2400, bounty: 1850000000, fruit: null, weapon: null, title: 'Moon Sniper' },
+  { name: 'Marco the Phoenix', role: 'First Mate', rarity: 'Legendary', power: 2250, bounty: 1374000000, fruit: 'Mythical Zoan: Phoenix', weapon: null, title: '1st Division Cmdr' },
+  { name: 'Charlotte Katakuri', role: 'First Mate', rarity: 'Legendary', power: 2200, bounty: 1057000000, fruit: 'Mochi-Mochi no Mi (Special Paramecia)', weapon: null, title: 'Unbeaten Commander' },
+  { name: 'King the Wildfire', role: 'First Mate', rarity: 'Legendary', power: 2150, bounty: 1390000000, fruit: 'Ancient Zoan: Pteranodon', weapon: null, title: 'Lunarian Survivor' },
+  { name: 'Sabo', role: 'First Mate', rarity: 'Legendary', power: 2300, bounty: 1602000000, fruit: 'Mera-Mera no Mi (Flame-Flame)', weapon: null, title: 'Flame Emperor' },
+  { name: 'Sanji', role: 'Support', rarity: 'Legendary', power: 2200, bounty: 1032000000, fruit: null, weapon: 'Germa Raid Suit & Exoskeleton', title: 'Black Leg' },
+  { name: 'Jinbe', role: 'Support', rarity: 'Rare', power: 1900, bounty: 1100000000, fruit: null, weapon: 'Fish-Man Karate & Jujutsu', title: 'Knight of the Sea' },
+  { name: 'Trafalgar D. Water Law', role: 'Support', rarity: 'Mythical', power: 2450, bounty: 3000000000, fruit: 'Ope-Ope no Mi (Op-Op)', weapon: null, title: 'Surgeon of Death' },
+  { name: 'Nico Robin', role: 'Support', rarity: 'Rare', power: 1500, bounty: 930000000, fruit: 'Hana-Hana no Mi (Flower-Flower)', weapon: null, title: 'Devil Child (Poneglyphs)' },
+  { name: 'Franky', role: 'Support', rarity: 'Uncommon', power: 1300, bounty: 394000000, fruit: null, weapon: null, title: 'Iron Pirate Shipwright' },
+  { name: 'Nami', role: 'Support', rarity: 'Uncommon', power: 1150, bounty: 366000000, fruit: null, weapon: 'Sorcery Clima-Tact (with Zeus)', title: 'Cat Burglar Navigator' },
+  { name: 'Tony Tony Chopper', role: 'Support', rarity: 'Common', power: 1000, bounty: 1000, fruit: null, weapon: null, title: 'Cotton Candy Lover' },
+  { name: 'Usopp', role: 'Support', rarity: 'Common', power: 980, bounty: 500000000, fruit: null, weapon: null, title: 'God Usopp' },
+  { name: 'Brook', role: 'Support', rarity: 'Uncommon', power: 1250, bounty: 383000000, fruit: null, weapon: null, title: 'Soul King' },
+  { name: 'Dracule Mihawk', role: 'Combatant', rarity: 'Mythical', power: 3150, bounty: 3590000000, fruit: null, weapon: 'Supreme Grade: Yoru (Black Blade)', title: 'Strongest Swordsman' },
+  { name: 'Kozuki Oden', role: 'Combatant', rarity: 'Mythical', power: 3000, bounty: 2200000000, fruit: null, weapon: null, title: 'Daimyo of Kuri' },
+  { name: 'Yamato', role: 'Combatant', rarity: 'Legendary', power: 2400, bounty: 1200000000, fruit: 'Mythical Zoan: Okuchi-no-Makami', weapon: null, title: 'Guardian of Wano' },
+  { name: 'Boa Hancock', role: 'Combatant', rarity: 'Legendary', power: 2000, bounty: 1659000000, fruit: null, weapon: null, title: 'Pirate Empress' },
+  { name: 'Sir Crocodile', role: 'Combatant', rarity: 'Legendary', power: 1950, bounty: 1965000000, fruit: 'Suna-Suna no Mi (Sand)', weapon: null, title: 'Desert King' },
+  { name: 'Bartholomew Kuma', role: 'Combatant', rarity: 'Legendary', power: 2100, bounty: 1296000000, fruit: 'Paw-Paw Fruit (Nikyu-Nikyu)', weapon: null, title: 'Tyrant' },
+  { name: 'Portgas D. Ace', role: 'Combatant', rarity: 'Rare', power: 1900, bounty: 550000000, fruit: null, weapon: null, title: 'Fire Fist' },
+  { name: 'Eustass Captain Kid', role: 'Combatant', rarity: 'Legendary', power: 2300, bounty: 3000000000, fruit: null, weapon: null, title: 'Captain Kid' },
+  { name: 'Enel', role: 'Combatant', rarity: 'Rare', power: 1800, bounty: 500000000, fruit: 'Goro-Goro no Mi (Lightning)', weapon: null, title: 'Kami of Skypiea' },
+  { name: 'Rob Lucci', role: 'Combatant', rarity: 'Rare', power: 1900, bounty: 900000000, fruit: 'Cat-Cat Fruit: Model Leopard', weapon: 'Rokushiki (Six Powers)', title: 'CP0 Assassin' },
+  { name: 'Buggy the Clown', role: 'Combatant', rarity: 'Common', power: 480, bounty: 3189000000, fruit: 'Bara-Bara no Mi (Chop-Chop)', weapon: null, title: 'Genius Jester Yonko' },
+  { name: 'Bon Clay (Mr. 2)', role: 'Combatant', rarity: 'Uncommon', power: 950, bounty: 320000000, fruit: null, weapon: null, title: 'Okama Legend' }
+];
+
+// --- 3. CONQUEROR GOALS & SAGA VOYAGE EVENTS ---
+const CONQUEROR_GOALS = [
+  { name: 'Become King of the Pirates', weight: 16, rarity: 'Mythical', desc: 'Collect all 4 Road Poneglyphs, reach Laugh Tale, and claim the One Piece!' },
+  { name: 'Claim a Yonko Emperor Seat', weight: 18, rarity: 'Legendary', desc: 'Dethrone one of the Four Emperors and rule the New World.' },
+  { name: 'Overthrow the World Government', weight: 15, rarity: 'Legendary', desc: 'March on Mary Geoise and topple the Five Elders.' },
+  { name: 'World’s Strongest Swordsman', weight: 14, rarity: 'Rare', desc: 'Defeat Dracule Mihawk in a duel for the supreme title.' },
+  { name: 'Collect All 4 Road Poneglyphs', weight: 15, rarity: 'Rare', desc: 'Chart the final coordinates to Laugh Tale.' },
+  { name: 'Achieve Fleet Admiral Justice', weight: 11, rarity: 'Rare', desc: 'Enforce Absolute or Moral Justice across all seas.' },
+  { name: 'Establish a Free Pirate Utopia', weight: 11, rarity: 'Uncommon', desc: 'Unite all races under one unbreakable flag.' }
+];
+
+const VOYAGE_EVENTS = [
+  { name: 'Haki Bloom Training Arc!', weight: 20, rarity: 'Rare', type: 'hakibloom', powerBonus: 750, bountyBonus: 150000000, desc: '2-Year Timeskip training! Upgrades Haki mastery & adds +750 Power!' },
+  { name: 'Devil Fruit Awakening Breakthrough!', weight: 14, rarity: 'Mythical', type: 'awaken', powerBonus: 650, bountyBonus: 250000000, desc: 'Your mind & body catch up to your fruit! Unlocks Awakening (+650 Power)!' },
+  { name: 'Adam Wood Flagship Built!', weight: 16, rarity: 'Legendary', type: 'ship', powerBonus: 500, bountyBonus: 100000000, desc: 'Franky & Iceburg built you a Thousand Sunny / Oro Jackson class ship (+500 Power)!' },
+  { name: 'Road Poneglyph Rubbing Found!', weight: 16, rarity: 'Mythical', type: 'poneglyph', powerBonus: 250, bountyBonus: 450000000, desc: 'Deciphered an ancient red stone! +1 Road Poneglyph & +450M Bounty!' },
+  { name: 'Davy Back Fight Victory!', weight: 16, rarity: 'Rare', type: 'recruit', powerBonus: 200, bountyBonus: 120000000, desc: 'Won a high-stakes pirate game and recruited a free canon crewmate!' },
+  { name: 'Survived Marine Buster Call!', weight: 18, rarity: 'Legendary', type: 'bustercall', powerBonus: 450, bountyBonus: 350000000, desc: '10 battleships & 5 Vice Admirals failed to stop you! +350M Bounty!' }
+];
+
+// --- 4. MASSIVE 42-ISLAND GLOBAL WORLD DATABASE (960x520 SVG MAP) ---
+const SEA_REGIONS = [
+  { key: 'East Blue', title: 'Supreme Ruler of East Blue', bonusBounty: 400000000, bonusPower: 300, viewBox: '485 10 475 185' },
+  { key: 'West Blue', title: 'Overlord of West Blue', bonusBounty: 500000000, bonusPower: 350, viewBox: '0 325 475 195' },
+  { key: 'North Blue', title: 'Sovereign of North Blue', bonusBounty: 550000000, bonusPower: 380, viewBox: '0 10 475 185' },
+  { key: 'South Blue', title: 'Conqueror of South Blue', bonusBounty: 550000000, bonusPower: 380, viewBox: '485 325 475 195' },
+  { key: 'Paradise', title: 'Master of Paradise', bonusBounty: 900000000, bonusPower: 550, viewBox: '0 180 510 165' },
+  { key: 'New World', title: 'Emperor of the New World', bonusBounty: 1800000000, bonusPower: 950, viewBox: '465 180 495 165' }
+];
+
+const DEFAULT_TERRITORIES = [
+  // EAST BLUE (7 Islands)
+  { id: 'dawn', name: 'Dawn Island (Foosha)', sea: 'East Blue', x: 545, y: 78, ruler: 'Higuma & Mountain Bandits', rulerTitle: 'East Blue Outlaws', power: 550, bounty: 8000000, poneglyph: false, isCustom: false },
+  { id: 'shells', name: 'Shells Town', sea: 'East Blue', x: 635, y: 68, ruler: 'Axe-Hand Morgan', rulerTitle: 'Corrupt Marine Captain', power: 850, bounty: 12000000, poneglyph: false, isCustom: false },
+  { id: 'orange', name: 'Orange Town', sea: 'East Blue', x: 725, y: 78, ruler: 'Buggy the Clown (Early)', rulerTitle: 'Buggy Pirates Captain', power: 1150, bounty: 15000000, poneglyph: false, isCustom: false },
+  { id: 'syrup', name: 'Syrup Village', sea: 'East Blue', x: 825, y: 72, ruler: 'Captain Kuro (Klahadore)', rulerTitle: 'Black Cat Pirates', power: 1250, bounty: 16000000, poneglyph: false, isCustom: false },
+  { id: 'baratie', name: 'Baratie (Sea Restaurant)', sea: 'East Blue', x: 585, y: 142, ruler: 'Don Krieg & Gin', rulerTitle: 'Pirate Fleet Commodore', power: 1450, bounty: 17000000, poneglyph: false, isCustom: false },
+  { id: 'cocoyasi', name: 'Cocoyasi (Arlong Park)', sea: 'East Blue', x: 705, y: 145, ruler: 'Saw-Tooth Arlong', rulerTitle: 'Arlong Pirates Boss', power: 1650, bounty: 20000000, poneglyph: false, isCustom: false },
+  { id: 'loguetown', name: 'Loguetown', sea: 'East Blue', x: 835, y: 142, ruler: 'Captain Smoker & Tashigi', rulerTitle: 'White Hunter HQ', power: 2150, bounty: 100000000, poneglyph: false, isCustom: false },
+
+  // WEST BLUE (6 Islands)
+  { id: 'ohara', name: 'Ohara (Tree of Knowledge)', sea: 'West Blue', x: 75, y: 375, ruler: 'CP9 Spandine Strike Team', rulerTitle: 'Buster Call Remnant', power: 2300, bounty: 150000000, poneglyph: false, isCustom: false },
+  { id: 'kano', name: 'Kano Country', sea: 'West Blue', x: 195, y: 368, ruler: 'Don Chinjao & Sai', rulerTitle: 'Happo Navy Leaders', power: 3400, bounty: 542000000, poneglyph: false, isCustom: false },
+  { id: 'thriller_origin', name: 'Thriller Bark (West Waters)', sea: 'West Blue', x: 325, y: 375, ruler: 'Gecko Moria & Perona', rulerTitle: 'Former Warlord', power: 3350, bounty: 320000000, poneglyph: false, isCustom: false },
+  { id: 'ilusia', name: 'Ilusia Kingdom', sea: 'West Blue', x: 85, y: 442, ruler: 'Revolutionary West Army', rulerTitle: 'Morley & Lindbergh', power: 3900, bounty: 450000000, poneglyph: false, isCustom: false },
+  { id: 'toroa', name: 'Toroa', sea: 'West Blue', x: 215, y: 445, ruler: 'Capone "Gang" Bege', rulerTitle: 'Fire Tank Supernova', power: 3650, bounty: 350000000, poneglyph: false, isCustom: false },
+  { id: 'lascamp', name: 'Las Camp', sea: 'West Blue', x: 350, y: 442, ruler: 'Cavendish & Suleiman', rulerTitle: 'Beautiful Pirates', power: 3500, bounty: 330000000, poneglyph: false, isCustom: false },
+
+  // NORTH BLUE (6 Islands)
+  { id: 'flevance', name: 'Flevance (Amber Lead)', sea: 'North Blue', x: 75, y: 78, ruler: 'Diez Barrels Pirates', rulerTitle: 'North Blue Syndicate', power: 1850, bounty: 65000000, poneglyph: false, isCustom: false },
+  { id: 'lvneel', name: 'Lvneel Kingdom', sea: 'North Blue', x: 200, y: 70, ruler: 'Mont Blanc Cricket Alliance', rulerTitle: 'Saruyama Explorers', power: 2100, bounty: 85000000, poneglyph: false, isCustom: false },
+  { id: 'swallow', name: 'Swallow Island', sea: 'North Blue', x: 330, y: 78, ruler: 'X Drake (SWORD)', rulerTitle: 'Allosaurus Supernova', power: 3800, bounty: 222000000, poneglyph: false, isCustom: false },
+  { id: 'spidermiles', name: 'Spider Miles', sea: 'North Blue', x: 85, y: 145, ruler: 'Vergo & Donquixote Execs', rulerTitle: 'Demon Bamboo', power: 3950, bounty: 310000000, poneglyph: false, isCustom: false },
+  { id: 'rubeck', name: 'Rubeck Island', sea: 'North Blue', x: 215, y: 148, ruler: 'Basil Hawkins', rulerTitle: 'Magician Supernova', power: 3750, bounty: 320000000, poneglyph: false, isCustom: false },
+  { id: 'germa', name: 'Germa Kingdom', sea: 'North Blue', x: 355, y: 142, ruler: 'Vinsmoke Judge & siblings', rulerTitle: 'Germa 66 Science Fleet', power: 4450, bounty: 600000000, poneglyph: false, isCustom: false },
+
+  // SOUTH BLUE (6 Islands)
+  { id: 'baterilla', name: 'Baterilla', sea: 'South Blue', x: 545, y: 375, ruler: 'Portgas D. Ace (Spade Pirates)', rulerTitle: 'Rookie Flame Prodigy', power: 3400, bounty: 200000000, poneglyph: false, isCustom: false },
+  { id: 'torino', name: 'Torino Kingdom', sea: 'South Blue', x: 675, y: 368, ruler: 'Giant Bird Sky Tribes', rulerTitle: 'Treasure Island Guardians', power: 2400, bounty: 90000000, poneglyph: false, isCustom: false },
+  { id: 'karate', name: 'Karate Island', sea: 'South Blue', x: 810, y: 375, ruler: 'Scratchmen Apoo', rulerTitle: 'On Air Supernova', power: 3700, bounty: 350000000, poneglyph: false, isCustom: false },
+  { id: 'briss', name: 'Briss Kingdom', sea: 'South Blue', x: 560, y: 442, ruler: 'Eustass Kid & Killer', rulerTitle: 'Kid Pirates Supernovas', power: 4600, bounty: 470000000, poneglyph: false, isCustom: false },
+  { id: 'saintreia', name: 'Saint Reia', sea: 'South Blue', x: 695, y: 445, ruler: 'Jewelry Bonney', rulerTitle: 'Big Eater Supernova', power: 3850, bounty: 320000000, poneglyph: false, isCustom: false },
+  { id: 'sorbet', name: 'Sorbet Kingdom', sea: 'South Blue', x: 830, y: 442, ruler: 'Bartholomew Kuma', rulerTitle: 'Revolutionary Tyrant', power: 5200, bounty: 1296000000, poneglyph: false, isCustom: false },
+
+  // PARADISE / GRAND LINE FIRST HALF (9 Islands)
+  { id: 'twincape', name: 'Reverse Mountain', sea: 'Paradise', x: 45, y: 260, ruler: 'Crocus & Laboon', rulerTitle: 'Roger Pirates Doctor', power: 2600, bounty: 300000000, poneglyph: false, isCustom: false },
+  { id: 'whiskey', name: 'Whiskey Peak', sea: 'Paradise', x: 95, y: 230, ruler: 'Mr. 5 & Miss Valentine', rulerTitle: 'Baroque Works Agents', power: 2200, bounty: 120000000, poneglyph: false, isCustom: false },
+  { id: 'littlegarden', name: 'Little Garden', sea: 'Paradise', x: 145, y: 292, ruler: 'Dorry & Brogy', rulerTitle: 'Giant Warrior Captains', power: 4700, bounty: 1800000000, poneglyph: false, isCustom: false },
+  { id: 'drum', name: 'Drum Island', sea: 'Paradise', x: 195, y: 232, ruler: 'Wapol & Dalton', rulerTitle: 'Sakura Kingdom Guard', power: 2350, bounty: 140000000, poneglyph: false, isCustom: false },
+  { id: 'alabasta', name: 'Alabasta Kingdom', sea: 'Paradise', x: 245, y: 295, ruler: 'Sir Crocodile', rulerTitle: 'Baroque Works Boss', power: 4400, bounty: 1965000000, poneglyph: false, isCustom: false },
+  { id: 'skypiea', name: 'Jaya & Skypiea', sea: 'Paradise', x: 295, y: 228, ruler: 'God Enel', rulerTitle: 'Kami of Upper Yard', power: 4650, bounty: 500000000, poneglyph: false, isCustom: false },
+  { id: 'water7', name: 'Water 7 & Enies Lobby', sea: 'Paradise', x: 345, y: 292, ruler: 'Rob Lucci & CP9', rulerTitle: 'Dark Justice Assassins', power: 4850, bounty: 900000000, poneglyph: false, isCustom: false },
+  { id: 'amazonlily', name: 'Amazon Lily (Calm Belt)', sea: 'Paradise', x: 395, y: 228, ruler: 'Boa Hancock & Kuja', rulerTitle: 'Pirate Empress', power: 5400, bounty: 1659000000, poneglyph: false, isCustom: false },
+  { id: 'sabaody', name: 'Sabaody & Marineford', sea: 'Paradise', x: 442, y: 278, ruler: 'Fleet Admiral Akainu', rulerTitle: 'Navy HQ Supreme Command', power: 9200, bounty: 5000000000, poneglyph: false, isCustom: false },
+
+  // NEW WORLD & FINAL SEA (8 Islands)
+  { id: 'fishman', name: 'Fish-Man Island', sea: 'New World', x: 518, y: 265, ruler: 'Monkey D. Luffy (Straw Hats)', rulerTitle: 'Yonko Sun God Nika', power: 9150, bounty: 3000000000, poneglyph: false, isCustom: false },
+  { id: 'punkhazard', name: 'Punk Hazard', sea: 'New World', x: 572, y: 230, ruler: 'Caesar Clown & Vergo', rulerTitle: 'SAD Gas Master', power: 4950, bounty: 300000000, poneglyph: false, isCustom: false },
+  { id: 'dressrosa', name: 'Dressrosa', sea: 'New World', x: 625, y: 295, ruler: 'Donquixote Doflamingo', rulerTitle: 'Heavenly Demon', power: 5800, bounty: 340000000, poneglyph: false, isCustom: false },
+  { id: 'wholecake', name: 'Whole Cake Island', sea: 'New World', x: 682, y: 232, ruler: 'Charlotte Linlin (Big Mom)', rulerTitle: 'Yonko Emperor', power: 8950, bounty: 4388000000, poneglyph: true, isCustom: false },
+  { id: 'wano', name: 'Wano Country (Onigashima)', sea: 'New World', x: 740, y: 295, ruler: 'Kaido of the Beasts', rulerTitle: 'Strongest Creature', power: 9350, bounty: 4611100000, poneglyph: true, isCustom: false },
+  { id: 'hachinosu', name: 'Hachinosu (Pirate Island)', sea: 'New World', x: 795, y: 230, ruler: 'Marshall D. Teach (Blackbeard)', rulerTitle: 'Yonko Admiral', power: 8900, bounty: 3996000000, poneglyph: true, isCustom: false },
+  { id: 'elbaph', name: 'Elbaph (Warland)', sea: 'New World', x: 852, y: 292, ruler: 'Red-Haired Shanks', rulerTitle: 'Yonko Haki Sovereign', power: 9550, bounty: 4048900000, poneglyph: true, isCustom: false },
+  { id: 'laughtale', name: 'Laugh Tale (Final Island)', sea: 'New World', x: 918, y: 260, ruler: 'Guardian of the One Piece', rulerTitle: 'Pirate King Trial (Req: 4 Poneglyphs)', power: 9900, bounty: 5564800000, poneglyph: false, requiresPoneglyphs: true, isCustom: false }
+];
+
+// --- 5. CANON BASELINE LEGENDS FOR GLOBAL LEADERBOARD ---
+const CANON_LEADERBOARD_LEGENDS = [
+  { name: 'Gol D. Roger (Legacy)', title: 'King of the Pirates', faction: 'PIRATE', power: 9950, bounty: 5564800000, islands: 1, isPlayer: false },
+  { name: 'Edward Newgate (Whitebeard)', title: 'World’s Strongest Man', faction: 'PIRATE', power: 9650, bounty: 5046000000, islands: 1, isPlayer: false },
+  { name: 'Fleet Admiral Sakazuki (Akainu)', title: 'Absolute Justice (5 Crowns)', faction: 'MARINE', power: 9200, bounty: 5000000000, islands: 1, isPlayer: false },
+  { name: 'Kaido of the Beasts', title: 'Strongest Creature (Yonko)', faction: 'PIRATE', power: 9350, bounty: 4611100000, islands: 1, isPlayer: false },
+  { name: 'Charlotte Linlin (Big Mom)', title: 'Queen of Totto Land (Yonko)', faction: 'PIRATE', power: 8950, bounty: 4388000000, islands: 1, isPlayer: false },
+  { name: 'Red-Haired Shanks', title: 'Killer of Observation Haki (Yonko)', faction: 'PIRATE', power: 9550, bounty: 4048900000, islands: 1, isPlayer: false },
+  { name: 'Marshall D. Teach (Blackbeard)', title: 'Admiral of Hachinosu (Yonko)', faction: 'PIRATE', power: 8900, bounty: 3996000000, islands: 1, isPlayer: false },
+  { name: 'Dracule Mihawk', title: 'World’s Strongest Swordsman', faction: 'PIRATE', power: 9250, bounty: 3590000000, islands: 0, isPlayer: false },
+  { name: 'Buggy the Genius Jester', title: 'Cross Guild Figurehead (Yonko)', faction: 'PIRATE', power: 2400, bounty: 3189000000, islands: 1, isPlayer: false },
+  { name: 'Monkey D. Luffy', title: 'Sun God Nika (Yonko)', faction: 'PIRATE', power: 9150, bounty: 3000000000, islands: 1, isPlayer: false },
+  { name: 'Vice Admiral Monkey D. Garp', title: 'Hero of the Marines (3 Crowns)', faction: 'MARINE', power: 9100, bounty: 3000000000, islands: 0, isPlayer: false },
+  { name: 'Admiral Borsalino (Kizaru)', title: 'Unclear Justice (3 Crowns)', faction: 'MARINE', power: 8600, bounty: 3000000000, islands: 1, isPlayer: false },
+  { name: 'Trafalgar D. Water Law', title: 'Surgeon of Death', faction: 'PIRATE', power: 7600, bounty: 3000000000, islands: 0, isPlayer: false },
+  { name: 'Eustass Captain Kid', title: 'Captain Kid', faction: 'PIRATE', power: 7500, bounty: 3000000000, islands: 0, isPlayer: false },
+  { name: 'Roronoa Zoro', title: 'King of Hell', faction: 'PIRATE', power: 7400, bounty: 1111000000, islands: 0, isPlayer: false },
+  { name: 'Sanji', title: 'Black Leg', faction: 'PIRATE', power: 7100, bounty: 1032000000, islands: 0, isPlayer: false }
+];
+
+// --- 6. APPLICATION STATE ---
+let state = {
+  gameMode: 'classic',
+  activeTab: 'create',
+  currentStepIndex: 0,
+  conquestSubMode: 'ambition',
+  crewRoleFilter: 'ALL',
+  leaderboardFilter: 'ALL',
+  selectedTerritoryId: 'wano',
+  isSpinning: false,
+
+  character: {
+    name: 'Portgas D. Vane',
+    rolls: {
+      origin: null,
+      race: null,
+      affiliation: null,
+      haki: null,
+      fruit: null,
+      awakening: null,
+      weapon: null,
+      stats: null
+    },
+    crew: [],
+    shipTier: 0,
+    goal: null,
+    bountyBonus: 0,
+    powerBonus: 0,
+    poneglyphs: 0,
+    eventsCompleted: 0,
+    conqueredIslands: [],
+    gagEffect: null
+  },
+
+  world: {
+    claimedFruits: {},
+    claimedWeapons: {},
+    territories: JSON.parse(JSON.stringify(DEFAULT_TERRITORIES)),
+    playerLegends: [],
+    chronicleLog: []
+  }
+};
+
+const wheelAngles = { destiny: 0, crew: 0, conquest: 0, battle: 0 };
+const SLICE_COLORS = [
+  '#1e3a8a', '#991b1b', '#065f46', '#92400e', '#4c1d95',
+  '#0f766e', '#7f1d1d', '#1d4ed8', '#78350f', '#312e81',
+  '#115e59', '#831843', '#1e40af', '#854d0e', '#3730a3'
+];
+
+let inspectedTerritoryId = 'wano';
+let mapSeaFilter = 'ALL';
+
+// --- 7. SANDBOX-SAFE STORAGE ---
+function saveOngoingWorldState() {
+  try {
+    window.localStorage.setItem('op_grandline_saga_v3', JSON.stringify(state.world));
+  } catch (e) {
+    // Fallback in-memory when sandboxed
+  }
+}
+
+function loadOngoingWorldState() {
+  try {
+    const saved = window.localStorage.getItem('op_grandline_saga_v3');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && Array.isArray(parsed.territories) && parsed.territories.length === DEFAULT_TERRITORIES.length) {
+        state.world = {
+          claimedFruits: parsed.claimedFruits || {},
+          claimedWeapons: parsed.claimedWeapons || {},
+          territories: parsed.territories,
+          playerLegends: parsed.playerLegends || [],
+          chronicleLog: parsed.chronicleLog || []
+        };
+      }
+    }
+  } catch (e) {
+    // Ignore storage errors in sandboxed iframes
+  }
+}
+
+// --- 8. GLOBAL TOUCH-SAFE EVENT DELEGATION ---
+function setupGlobalEventDelegation() {
+  document.addEventListener('click', (e) => {
+    // Handle SVG Map node taps
+    const mapNode = e.target.closest('[data-map-island]');
+    if (mapNode) {
+      e.preventDefault();
+      const id = mapNode.getAttribute('data-map-island');
+      inspectMapTerritory(id, true);
+      return;
+    }
+
+    // Handle all buttons / elements with data-action
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+
+    const action = actionEl.getAttribute('data-action');
+    switch (action) {
+      case 'set-mode':
+        setGameMode(actionEl.getAttribute('data-mode'));
+        break;
+      case 'switch-tab':
+        switchTab(actionEl.getAttribute('data-tab'));
+        break;
+      case 'select-step':
+        selectStep(parseInt(actionEl.getAttribute('data-step'), 10));
+        break;
+      case 'spin-destiny':
+        triggerCurrentWheelSpin();
+        break;
+      case 'spin-all':
+        spinAllSteps();
+        break;
+      case 'next-step':
+        advanceStep();
+        break;
+      case 'random-name':
+        randomizeName();
+        break;
+      case 'new-character':
+        startNewCharacter();
+        break;
+      case 'crew-filter':
+        setCrewRoleFilter(actionEl.getAttribute('data-role'));
+        break;
+      case 'spin-crew':
+        spinCrewWheel();
+        break;
+      case 'remove-crew':
+        removeCrewmate(parseInt(actionEl.getAttribute('data-idx'), 10));
+        break;
+      case 'conquest-sub':
+        setConquestSubMode(actionEl.getAttribute('data-sub'));
+        break;
+      case 'spin-conquest':
+        spinConquestWheel();
+        break;
+      case 'random-territory':
+        spinRandomTerritory();
+        break;
+      case 'spin-battle':
+        spinBattleWheel();
+        break;
+      case 'map-sea':
+        setMapSeaFilter(actionEl.getAttribute('data-sea'));
+        break;
+      case 'invade-inspected':
+        invadeInspectedIsland();
+        break;
+      case 'lb-filter':
+        setLeaderboardFilter(actionEl.getAttribute('data-filter'));
+        break;
+      case 'save-chronicle':
+        saveCurrentCharacterToChronicle(false);
+        break;
+      case 'open-reset':
+        document.getElementById('resetModal').classList.remove('hidden');
+        break;
+      case 'close-reset':
+        document.getElementById('resetModal').classList.add('hidden');
+        break;
+      case 'confirm-reset':
+        executeResetEra();
+        break;
+      case 'open-share':
+        openWorldShareModal();
+        break;
+      case 'close-share':
+        document.getElementById('shareWorldModal').classList.add('hidden');
+        break;
+      case 'copy-world':
+        copyWorldJson();
+        break;
+      case 'import-world':
+        importWorldJson();
+        break;
+    }
+  });
+
+  // Live Name Input Listener
+  const nameInput = document.getElementById('charNameInput');
+  if (nameInput) {
+    nameInput.addEventListener('input', (e) => {
+      state.character.name = e.target.value.trim() || 'Unknown Pirate';
+      updatePosterUI();
+    });
+  }
+
+  // Territory Select Dropdown Listener
+  const territorySelect = document.getElementById('territorySelect');
+  if (territorySelect) {
+    territorySelect.addEventListener('change', (e) => {
+      state.selectedTerritoryId = e.target.value;
+      updateMatchupPreview();
+      drawBattleWheel();
+    });
+  }
+}
+
+// --- 9. BOOT ---
+function initApp() {
+  loadOngoingWorldState();
+  setupGlobalEventDelegation();
+  renderStepPills();
+  selectStep(0);
+  populateTerritoryDropdown();
+  renderCrewGrid();
+  renderInteractiveMap();
+  renderLeaderboard();
+  updatePosterUI();
+}
+
+// --- 10. MODE & TAB SWITCHING ---
+function setGameMode(mode) {
+  if (state.isSpinning) return;
+  state.gameMode = mode;
+
+  const btnClassic = document.getElementById('btnModeClassic');
+  const btnOngoing = document.getElementById('btnModeOngoing');
+  const btnShare = document.getElementById('btnShareWorld');
+  const btnReset = document.getElementById('btnResetEra');
+
+  if (mode === 'classic') {
+    btnClassic.className = 'touch-target px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-amber-500 text-slate-950 shadow';
+    btnOngoing.className = 'touch-target px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white';
+    btnShare.classList.add('hidden');
+    btnReset.classList.add('hidden');
+  } else {
+    btnOngoing.className = 'touch-target px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-amber-500 text-slate-950 shadow';
+    btnClassic.className = 'touch-target px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-300 hover:text-white';
+    btnShare.classList.remove('hidden');
+    btnReset.classList.remove('hidden');
+  }
+
+  selectStep(state.currentStepIndex);
+  drawCrewWheel();
+  populateTerritoryDropdown();
+  renderInteractiveMap();
+  renderLeaderboard();
+  showToast(mode === 'ongoing' ? '🌍 Ongoing World Active: Turf & Fruits Persist!' : '🧭 Classic Mode Active: Fresh Canon Pool!', 'info');
+}
+
+function switchTab(tabId) {
+  if (state.isSpinning) return;
+  state.activeTab = tabId;
+
+  ['create', 'crew', 'voyage', 'map', 'leaderboard'].forEach(id => {
+    const panel = document.getElementById(`panel-${id}`);
+    const tab = document.getElementById(`tab-${id}`);
+    if (id === tabId) {
+      panel.classList.remove('hidden');
+      tab.className = 'phase-tab touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-500/20 text-amber-300 border border-amber-500/50';
+    } else {
+      panel.classList.add('hidden');
+      tab.className = 'phase-tab touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-white border border-transparent';
+    }
+  });
+
+  if (tabId === 'create') drawCurrentDestinyWheel();
+  if (tabId === 'crew') drawCrewWheel();
+  if (tabId === 'voyage') {
+    updateSagaProgressUI();
+    if (state.conquestSubMode === 'raid') {
+      populateTerritoryDropdown();
+      updateMatchupPreview();
+      drawBattleWheel();
+    } else {
+      drawConquestWheel();
+    }
+  }
+  if (tabId === 'map') renderInteractiveMap();
+  if (tabId === 'leaderboard') renderLeaderboard();
+}
+
+// --- 11. WEIGHTED POOL HELPERS ---
+function getAvailableItemsForStep(step) {
+  if (state.gameMode === 'classic' || !step.uniquePool) return step.items;
+  return step.items.filter(item => {
+    if (step.id === 'fruit' && item.type !== 'None') return !state.world.claimedFruits[item.name];
+    if (step.id === 'weapon' && item.unique) return !state.world.claimedWeapons[item.name];
+    return true;
+  });
+}
+
+function getAvailableCrewPool() {
+  let pool = CANON_CREW_POOL.filter(c => !state.character.crew.some(m => m.name === c.name));
+  if (state.crewRoleFilter !== 'ALL') {
+    pool = pool.filter(c => c.role === state.crewRoleFilter);
+  }
+  if (state.gameMode === 'ongoing') {
+    pool = pool.filter(c => {
+      if (c.fruit && state.world.claimedFruits[c.fruit] && state.world.claimedFruits[c.fruit] !== c.name) return false;
+      if (c.weapon && state.world.claimedWeapons[c.weapon] && state.world.claimedWeapons[c.weapon] !== c.name) return false;
+      return true;
+    });
+  }
+  return pool.map(c => ({
+    ...c,
+    weight: c.rarity === 'Mythical' ? 3 : c.rarity === 'Legendary' ? 5 : c.rarity === 'Rare' ? 8 : 11
+  }));
+}
+
+// --- 12. HTML5 CANVAS PHYSICS SPINNER ---
+function drawWeightedWheel(canvasId, items, rotationRad) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || !items || items.length === 0) return;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.getBoundingClientRect();
+  const size = Math.max(rect.width || 310, 260);
+  canvas.width = size * dpr;
+  canvas.height = size * dpr;
+
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const cx = size / 2;
+  const cy = size / 2;
+  const radius = size / 2 - 8;
+
+  ctx.clearRect(0, 0, size, size);
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius + 6, 0, Math.PI * 2);
+  ctx.fillStyle = '#f5c451';
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#451a03';
+  ctx.stroke();
+
+  const totalWeight = items.reduce((sum, it) => sum + (it.weight || 1), 0);
+  let currentAngle = rotationRad - Math.PI / 2;
+
+  items.forEach((item, idx) => {
+    const sliceAngle = ((item.weight || 1) / totalWeight) * Math.PI * 2;
+    const endAngle = currentAngle + sliceAngle;
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, radius, currentAngle, endAngle);
+    ctx.closePath();
+
+    let fill = SLICE_COLORS[idx % SLICE_COLORS.length];
+    if (item.rarity === 'Mythical') fill = '#991b1b';
+    else if (item.rarity === 'Legendary') fill = '#5b21b6';
+    else if (item.color) fill = item.color;
+
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(255, 235, 180, 0.35)';
+    ctx.stroke();
+
+    if (sliceAngle > 0.085) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(currentAngle + sliceAngle / 2);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = item.rarity === 'Mythical' ? '#fef08a' : '#f8fafc';
+      const fontSize = Math.max(9, Math.min(12, Math.floor(radius / 15)));
+      ctx.font = `700 ${fontSize}px Inter, sans-serif`;
+      let label = item.name;
+      if (label.length > 20) label = label.slice(0, 18) + '…';
+      ctx.fillText(label, radius - 14, 4);
+      ctx.restore();
+    }
+    currentAngle = endAngle;
+  });
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius * 0.26, 0, Math.PI * 2);
+  ctx.fillStyle = '#091526';
+  ctx.fill();
+}
+
+function spinWeightedWheel(canvasId, angleKey, items, onComplete) {
+  if (state.isSpinning || !items || items.length === 0) return;
+  state.isSpinning = true;
+  setButtonsDisabled(true);
+
+  const totalWeight = items.reduce((sum, it) => sum + (it.weight || 1), 0);
+  let r = Math.random() * totalWeight;
+  let winIdx = 0;
+  let accum = 0;
+  for (let i = 0; i < items.length; i++) {
+    accum += items[i].weight || 1;
+    if (r <= accum) { winIdx = i; break; }
+  }
+
+  let sliceStart = 0;
+  for (let i = 0; i < winIdx; i++) {
+    sliceStart += ((items[i].weight || 1) / totalWeight) * Math.PI * 2;
+  }
+  const sliceSpan = ((items[winIdx].weight || 1) / totalWeight) * Math.PI * 2;
+  const jitter = (Math.random() - 0.5) * sliceSpan * 0.55;
+  const targetSliceCenter = sliceStart + sliceSpan / 2 + jitter;
+
+  const fullSpins = (5 + Math.floor(Math.random() * 3)) * Math.PI * 2;
+  const currentMod = ((wheelAngles[angleKey] % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  const desiredMod = (((-targetSliceCenter) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  let delta = desiredMod - currentMod;
+  if (delta <= 0) delta += Math.PI * 2;
+
+  const startAngle = wheelAngles[angleKey];
+  const finalAngle = startAngle + fullSpins + delta;
+  const duration = 2200;
+  const startTime = performance.now();
+
+  function animate(now) {
+    const elapsed = now - startTime;
+    const t = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 4.2);
+    wheelAngles[angleKey] = startAngle + (finalAngle - startAngle) * ease;
+
+    drawWeightedWheel(canvasId, items, wheelAngles[angleKey]);
+
+    if (t < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      wheelAngles[angleKey] = finalAngle % (Math.PI * 2);
+      state.isSpinning = false;
+      setButtonsDisabled(false);
+      onComplete(items[winIdx]);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function setButtonsDisabled(disabled) {
+  ['btnSpinWheel', 'btnSpinAll', 'btnSpinCrew', 'btnSpinConquest', 'btnSpinBattle'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = disabled;
+  });
+}
+
+// --- 13. DESTINY WHEELS STEP LOGIC ---
+function renderStepPills() {
+  const container = document.getElementById('stepPillsContainer');
+  const labels = ['Origin', 'Race', 'Rank', 'Haki', 'Fruit', 'Awaken', 'Weapon', 'Stats'];
+  container.innerHTML = WHEEL_STEPS.map((step, idx) => {
+    const rolled = state.character.rolls[step.id];
+    const isActive = idx === state.currentStepIndex;
+    let cls = 'touch-target px-1.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-bold truncate border transition text-center ';
+    if (isActive) cls += 'bg-amber-500 text-slate-950 border-amber-300 shadow';
+    else if (rolled) cls += 'bg-emerald-950/80 text-emerald-300 border-emerald-600/60';
+    else cls += 'bg-slate-900 text-slate-400 border-slate-700';
+    return `<button type="button" data-action="select-step" data-step="${idx}" class="${cls}">${rolled ? '✓ ' : ''}${labels[idx]}</button>`;
+  }).join('');
+}
+
+function selectStep(idx) {
+  if (state.isSpinning) return;
+  state.currentStepIndex = idx;
+  const step = WHEEL_STEPS[idx];
+
+  document.getElementById('wheelStepBadge').textContent = `STEP ${idx + 1} OF ${WHEEL_STEPS.length}`;
+  document.getElementById('wheelTitle').textContent = step.title;
+  document.getElementById('wheelSubtitle').textContent = step.subtitle;
+
+  const available = getAvailableItemsForStep(step);
+  const removedCount = step.items.length - available.length;
+  const lockedBadge = document.getElementById('lockedPoolBadge');
+  if (removedCount > 0) {
+    lockedBadge.classList.remove('hidden');
+    document.getElementById('lockedCountText').textContent = removedCount;
+  } else {
+    lockedBadge.classList.add('hidden');
+  }
+
+  const existing = state.character.rolls[step.id];
+  if (existing) {
+    displayStepResult(existing);
+  } else {
+    document.getElementById('spinResultText').textContent = 'Ready to spin!';
+    document.getElementById('spinResultDesc').textContent = 'Tap SPIN in the center or tap "Spin All 8" above.';
+    document.getElementById('spinResultRarity').classList.add('hidden');
+  }
+
+  renderStepPills();
+  drawCurrentDestinyWheel();
+}
+
+function drawCurrentDestinyWheel() {
+  const step = WHEEL_STEPS[state.currentStepIndex];
+  drawWeightedWheel('destinyWheelCanvas', getAvailableItemsForStep(step), wheelAngles.destiny);
+}
+
+function triggerCurrentWheelSpin() {
+  const step = WHEEL_STEPS[state.currentStepIndex];
+  const available = getAvailableItemsForStep(step);
+
+  spinWeightedWheel('destinyWheelCanvas', 'destiny', available, (winner) => {
+    applyStepRoll(step.id, winner);
+    displayStepResult(winner);
+    renderStepPills();
+    updatePosterUI();
+
+    if (winner.rarity === 'Mythical' || winner.rarity === 'Legendary') {
+      showToast(`${winner.rarity.toUpperCase()} PULL: ${winner.name}!`, 'legendary');
+    }
+  });
+}
+
+function applyStepRoll(stepId, item) {
+  state.character.rolls[stepId] = item;
+
+  if (stepId === 'fruit' && item.type === 'None') {
+    state.character.rolls.awakening = { name: 'N/A (Pure Swimmer)', rarity: 'Common', power: 0, desc: 'No Devil Fruit weakness.' };
+  } else if (stepId === 'fruit' && item.type !== 'None' && state.character.rolls.awakening?.name === 'N/A (Pure Swimmer)') {
+    state.character.rolls.awakening = null;
+  }
+
+  if (state.gameMode === 'ongoing') {
+    const charName = state.character.name || 'Unknown Pirate';
+    if (stepId === 'fruit' && item.type !== 'None') {
+      state.world.claimedFruits[item.name] = charName;
+      saveOngoingWorldState();
+    }
+    if (stepId === 'weapon' && item.unique) {
+      state.world.claimedWeapons[item.name] = charName;
+      saveOngoingWorldState();
+    }
+  }
+
+  const allDone = Object.values(state.character.rolls).every(v => v !== null);
+  if (allDone && state.character.gagEffect === null) {
+    const gagRoll = Math.random();
+    if (gagRoll < 0.025) {
+      state.character.gagEffect = 'chopper';
+      showToast('🐾 WG Mistaken Identity: Listed as a Crew Pet (1,000 ฿)!', 'info');
+    } else if (gagRoll < 0.05) {
+      state.character.gagEffect = 'buggy';
+      showToast('🤡 Buggy Effect: WG blamed you for everything (+1.5B ฿)!', 'legendary');
+    } else {
+      state.character.gagEffect = 'none';
+    }
+  }
+}
+
+function displayStepResult(item) {
+  document.getElementById('spinResultText').textContent = item.name;
+  document.getElementById('spinResultDesc').textContent = item.desc || '';
+  const badge = document.getElementById('spinResultRarity');
+  badge.classList.remove('hidden', 'rarity-common', 'rarity-uncommon', 'rarity-rare', 'rarity-legendary', 'rarity-mythical');
+  badge.textContent = item.rarity;
+  badge.classList.add(`rarity-${item.rarity.toLowerCase()}`);
+}
+
+function advanceStep() {
+  if (state.isSpinning) return;
+  let next = (state.currentStepIndex + 1) % WHEEL_STEPS.length;
+  if (WHEEL_STEPS[next].id === 'awakening' && state.character.rolls.fruit?.type === 'None') {
+    next = (next + 1) % WHEEL_STEPS.length;
+  }
+  selectStep(next);
+}
+
+function spinAllSteps() {
+  if (state.isSpinning) return;
+  WHEEL_STEPS.forEach((step, idx) => {
+    if (idx < WHEEL_STEPS.length - 1) {
+      if (step.id === 'awakening' && state.character.rolls.fruit?.type === 'None') return;
+      const available = getAvailableItemsForStep(step);
+      const totalWeight = available.reduce((s, it) => s + (it.weight || 1), 0);
+      let r = Math.random() * totalWeight;
+      let chosen = available[0];
+      for (const it of available) {
+        r -= (it.weight || 1);
+        if (r <= 0) { chosen = it; break; }
+      }
+      applyStepRoll(step.id, chosen);
+    }
+  });
+  selectStep(WHEEL_STEPS.length - 1);
+  triggerCurrentWheelSpin();
+}
+
+function startNewCharacter() {
+  if (state.isSpinning) return;
+  const names = ['Roronoa D. Kael', 'Charlotte Zephyr', 'Trafalgar D. Sora', 'Gol D. Ren', 'Vinsmoke Drake', 'Kozuki Vance', 'Donquixote Nero', 'Edward D. Rook'];
+  const nextName = names[Math.floor(Math.random() * names.length)];
+  document.getElementById('charNameInput').value = nextName;
+
+  state.character = {
+    name: nextName,
+    rolls: { origin: null, race: null, affiliation: null, haki: null, fruit: null, awakening: null, weapon: null, stats: null },
+    crew: [],
+    shipTier: 0,
+    goal: null,
+    bountyBonus: 0,
+    powerBonus: 0,
+    poneglyphs: 0,
+    eventsCompleted: 0,
+    conqueredIslands: [],
+    gagEffect: null
+  };
+
+  selectStep(0);
+  renderCrewGrid();
+  updateSagaProgressUI();
+  updatePosterUI();
+  showToast('Started a fresh character roll!', 'info');
+}
+
+function randomizeName() {
+  const first = ['Monkey D.', 'Portgas D.', 'Marshall D.', 'Trafalgar D.', 'Rocks D.', 'Gol D.', 'Charlotte', 'Vinsmoke', 'Kozuki', 'Eustass', 'Silvers', 'Edward'];
+  const second = ['Vane', 'Kael', 'Ryuu', 'Zed', 'Ares', 'Nero', 'Sora', 'Caine', 'Dante', 'Kira', 'Blaze', 'Jett'];
+  const generated = `${first[Math.floor(Math.random() * first.length)]} ${second[Math.floor(Math.random() * second.length)]}`;
+  document.getElementById('charNameInput').value = generated;
+  state.character.name = generated;
+  updatePosterUI();
+}
+
+// --- 14. COMBAT POWER & DYNAMIC BOUNTY ENGINE ---
+function getCompletedSeaRegions() {
+  const territories = state.gameMode === 'ongoing' ? state.world.territories : DEFAULT_TERRITORIES;
+  return SEA_REGIONS.filter(region => {
+    const seaIslands = territories.filter(t => t.sea === region.key);
+    return seaIslands.length > 0 && seaIslands.every(t => state.character.conqueredIslands.includes(t.name));
+  });
+}
+
+function calculateCharacterMetrics() {
+  const r = state.character.rolls;
+  let soloPower = state.character.powerBonus || 0;
+
+  Object.values(r).forEach(item => {
+    if (item && typeof item.power === 'number') soloPower += item.power;
+  });
+
+  if (r.awakening?.name === 'Awakened Fruit!' && r.haki?.conq) soloPower += 550;
+
+  const completedSeas = getCompletedSeaRegions();
+  const hegemonyPower = completedSeas.reduce((sum, s) => sum + s.bonusPower, 0);
+  const hegemonyBounty = completedSeas.reduce((sum, s) => sum + s.bonusBounty, 0);
+
+  const crewPower = state.character.crew.reduce((sum, m) => sum + Math.round(m.power * 0.45), 0);
+  const shipBonus = state.character.shipTier === 2 ? 500 : state.character.shipTier === 1 ? 250 : 0;
+  const totalFleetPower = soloPower + crewPower + shipBonus + hegemonyPower;
+
+  let bounty = 0;
+  if (soloPower > 0) {
+    if (soloPower <= 1200) bounty = soloPower * 24000;
+    else if (soloPower <= 2800) bounty = 32000000 + (soloPower - 1200) * 68000;
+    else if (soloPower <= 4600) bounty = 150000000 + (soloPower - 2800) * 250000;
+    else if (soloPower <= 6500) bounty = 600000000 + (soloPower - 4600) * 600000;
+    else if (soloPower <= 8200) bounty = 1750000000 + (soloPower - 6500) * 950000;
+    else bounty = 3400000000 + (soloPower - 8200) * 1150000;
+
+    const upperName = state.character.name.toUpperCase();
+    if (upperName.includes(' D. ') || upperName.startsWith('D. ')) bounty += 150000000;
+    if (r.race?.poneglyph) bounty += 250000000;
+    if (r.haki?.conq) bounty += 250000000;
+    if (r.fruit?.threatFruit) bounty += 350000000;
+    if (r.affiliation?.threatMult) bounty = Math.round(bounty * r.affiliation.threatMult);
+
+    bounty += state.character.crew.length * 70000000;
+    bounty += state.character.bountyBonus;
+    bounty += state.character.conqueredIslands.length * 250000000;
+    bounty += hegemonyBounty;
+
+    bounty = Math.round(bounty / 100000) * 100000;
+
+    if (state.character.gagEffect === 'chopper') bounty = 1000;
+    if (state.character.gagEffect === 'buggy') bounty += 1500000000;
+  }
+
+  return { soloPower, crewPower, totalFleetPower, bounty, completedSeas };
+}
+
+function getCrossGuildRating(bounty, affiliationName, hasConq) {
+  let effectiveBounty = bounty;
+  if (affiliationName === 'Marine Admiral' || affiliationName === 'Holy Knight (God’s Knight)') {
+    effectiveBounty = Math.max(effectiveBounty, 3000000000);
+  } else if (affiliationName === 'Marine Vice Admiral') {
+    effectiveBounty = Math.max(effectiveBounty, hasConq ? 3000000000 : 500000000);
+  }
+  if (effectiveBounty >= 5000000000) return { symbols: '♛ ♛ ♛ ♛ ♛', value: 5000000000 };
+  if (effectiveBounty >= 3000000000) return { symbols: '♛ ♛ ♛', value: 3000000000 };
+  if (effectiveBounty >= 1000000000) return { symbols: '♛', value: 1000000000 };
+  if (effectiveBounty >= 500000000) return { symbols: '★ ★ ★ ★ ★', value: 500000000 };
+  if (effectiveBounty >= 300000000) return { symbols: '★ ★ ★', value: 300000000 };
+  return { symbols: '★', value: 100000000 };
+}
+
+function updatePosterUI() {
+  const { totalFleetPower, bounty } = calculateCharacterMetrics();
+  const r = state.character.rolls;
+  const isMarine = Boolean(r.affiliation?.isMarine);
+
+  const posterCard = document.getElementById('wantedPosterCard');
+  const topTag = document.getElementById('posterTopTag');
+  const subHeader = document.getElementById('posterSubHeader');
+  const cgSymbols = document.getElementById('crossGuildSymbols');
+  const marineSeal = document.getElementById('posterMarineSeal');
+
+  let displayBounty = bounty;
+
+  if (isMarine) {
+    posterCard.classList.remove('wanted-poster');
+    posterCard.classList.add('cross-guild-poster');
+    topTag.textContent = 'CROSS GUILD OFFICIAL BOUNTY';
+    subHeader.textContent = 'ISSUED BY CROSS GUILD';
+    const cg = getCrossGuildRating(bounty, r.affiliation?.name, r.haki?.conq);
+    cgSymbols.classList.remove('hidden');
+    cgSymbols.textContent = cg.symbols;
+    displayBounty = Math.max(bounty, cg.value);
+    marineSeal.textContent = 'CROSS GUILD';
+  } else {
+    posterCard.classList.add('wanted-poster');
+    posterCard.classList.remove('cross-guild-poster');
+    topTag.textContent = 'WORLD GOVERNMENT';
+    subHeader.textContent = 'DEAD OR ALIVE';
+    cgSymbols.classList.add('hidden');
+    marineSeal.textContent = 'MARINE HQ';
+  }
+
+  posterCard.classList.remove('animate-haki');
+  void posterCard.offsetWidth;
+  posterCard.classList.add('animate-haki');
+
+  document.getElementById('posterCharName').textContent = state.character.name || 'UNKNOWN PIRATE';
+  document.getElementById('posterPowerRating').textContent = totalFleetPower.toLocaleString();
+  document.getElementById('posterBountyValue').textContent = displayBounty.toLocaleString();
+
+  let tierLabel = 'ROOKIE';
+  if (totalFleetPower >= 9200) tierLabel = 'PIRATE KING TIER';
+  else if (totalFleetPower >= 7800) tierLabel = 'YONKO EMPEROR';
+  else if (totalFleetPower >= 6200) tierLabel = 'COMMANDER';
+  else if (totalFleetPower >= 4000) tierLabel = 'SUPERNOVA';
+  else if (totalFleetPower >= 2200) tierLabel = 'GRAND LINE';
+  document.getElementById('posterRankBadge').textContent = tierLabel;
+
+  const ep1 = r.fruit?.epithet || r.origin?.epithet || 'Uncharted';
+  const ep2 = r.haki?.conq ? 'Conqueror' : (r.race?.name !== 'Human' && r.race?.name ? r.race.name.split(' ')[0] : 'Outlaw');
+  document.getElementById('posterEpithet').textContent = `"${ep1.toUpperCase()} ${ep2.toUpperCase()}"`;
+
+  document.getElementById('posterConquerorGoal').textContent = state.character.goal
+    ? `Dream: ${state.character.goal}`
+    : 'Dream: Spin Conqueror Goal in Tab 3';
+
+  document.getElementById('attrOriginRace').textContent = `${r.origin?.name || '—'} / ${r.race?.name || '—'}`;
+  document.getElementById('attrAffiliation').textContent = r.affiliation?.name || '—';
+  const awakenSuffix = r.awakening?.name === 'Awakened Fruit!' ? ' [AWAKENED]' : '';
+  document.getElementById('attrDevilFruit').textContent = (r.fruit?.name || '—') + awakenSuffix;
+  document.getElementById('attrHaki').textContent = r.haki?.name || '—';
+  document.getElementById('attrWeapon').textContent = r.weapon?.name || '—';
+  document.getElementById('attrStats').textContent = r.stats?.name || '—';
+
+  document.getElementById('posterCrewSummary').textContent = `${state.character.crew.length}/6 Nakama`;
+  document.getElementById('posterIslandCount').textContent = state.character.conqueredIslands.length;
+  document.getElementById('navCrewCount').textContent = state.character.crew.length;
+  document.getElementById('crewSlotCount').textContent = state.character.crew.length;
+  document.getElementById('headerPoneglyphBadge').textContent = state.character.poneglyphs;
+
+  const shipNames = ['Going Caravel (+0 PWR)', 'Grand Brigantine (+250 PWR)', 'Adam Wood Flagship (+500 PWR)'];
+  document.getElementById('shipNameLabel').textContent = shipNames[state.character.shipTier];
+  updateSagaProgressUI();
+}
+
+// --- 15. CREW BUILDER ---
+function setCrewRoleFilter(role) {
+  if (state.isSpinning) return;
+  state.crewRoleFilter = role;
+  document.querySelectorAll('.crew-role-btn').forEach(btn => {
+    btn.className = 'crew-role-btn touch-target px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300';
+  });
+  const active = document.getElementById(`role-${role}`);
+  if (active) active.className = 'crew-role-btn touch-target px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950';
+  drawCrewWheel();
+}
+
+function drawCrewWheel() {
+  drawWeightedWheel('crewWheelCanvas', getAvailableCrewPool(), wheelAngles.crew);
+}
+
+function spinCrewWheel() {
+  if (state.character.crew.length >= 6) {
+    showToast('Crew roster is full (6/6)!', 'info');
+    return;
+  }
+  const pool = getAvailableCrewPool();
+  if (pool.length === 0) return;
+
+  spinWeightedWheel('crewWheelCanvas', 'crew', pool, (recruit) => {
+    state.character.crew.push(recruit);
+    if (state.gameMode === 'ongoing') {
+      if (recruit.fruit) state.world.claimedFruits[recruit.fruit] = recruit.name;
+      if (recruit.weapon) state.world.claimedWeapons[recruit.weapon] = recruit.name;
+      saveOngoingWorldState();
+    }
+    renderCrewGrid();
+    drawCrewWheel();
+    updatePosterUI();
+    showToast(`🏴‍☠️ ${recruit.name} (${recruit.title}) joined your crew!`, 'legendary');
+  });
+}
+
+function removeCrewmate(idx) {
+  if (state.isSpinning) return;
+  state.character.crew.splice(idx, 1);
+  renderCrewGrid();
+  drawCrewWheel();
+  updatePosterUI();
+}
+
+function renderCrewGrid() {
+  const grid = document.getElementById('crewRosterGrid');
+  const totalCrewBounty = state.character.crew.reduce((s, c) => s + c.bounty, 0);
+  document.getElementById('combinedCrewBountyLabel').textContent = `Crew Bounty: ${totalCrewBounty.toLocaleString()} ฿`;
+
+  if (state.character.crew.length === 0) {
+    grid.innerHTML = `<div class="col-span-full bg-slate-950/70 border border-dashed border-slate-700 rounded-xl p-4 text-center text-xs text-slate-400">No canon crewmates recruited yet. Tap RECRUIT above!</div>`;
+    return;
+  }
+
+  grid.innerHTML = state.character.crew.map((m, idx) => `
+    <div class="bg-slate-950/90 border border-slate-700/90 rounded-xl p-3 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">${m.role}</span>
+          <span class="text-[10px] font-bold text-amber-400">+${Math.round(m.power * 0.45)} PWR</span>
+        </div>
+        <div class="font-bold text-sm text-white truncate mt-0.5">${m.name}</div>
+        <div class="text-[11px] text-slate-400 truncate">${m.title} • ${m.bounty.toLocaleString()} ฿</div>
+      </div>
+      <button type="button" data-action="remove-crew" data-idx="${idx}" class="touch-target px-2.5 text-slate-400 hover:text-red-400 text-xs font-bold">✕</button>
+    </div>
+  `).join('');
+}
+
+// --- 16. SAGA PROGRESSION, VOYAGE EVENTS & TERRITORY RAIDS ---
+function updateSagaProgressUI() {
+  const islands = state.character.conqueredIslands.length;
+  const events = state.character.eventsCompleted;
+  const poneglyphs = state.character.poneglyphs;
+
+  let act = 1;
+  let actTitle = 'Act I: East Blue';
+  let hint = 'Conquer 1 island or complete 2 voyage events to enter Paradise!';
+
+  if (poneglyphs >= 4 || islands >= 4) {
+    act = 4;
+    actTitle = 'Act IV: Road to Laugh Tale';
+    hint = poneglyphs >= 4 ? '4/4 Road Poneglyphs Ready! Invade Laugh Tale on the Map!' : 'Gather all 4 Road Poneglyphs to unlock Laugh Tale!';
+  } else if (islands >= 2 || events >= 4) {
+    act = 3;
+    actTitle = 'Act III: The New World';
+    hint = 'Challenge Yonko territories & gather Road Poneglyphs!';
+  } else if (islands >= 1 || events >= 2) {
+    act = 2;
+    actTitle = 'Act II: Paradise';
+    hint = 'Defeat Warlords & Admirals to advance to the New World!';
+  }
+
+  document.getElementById('headerActBadge').textContent = actTitle;
+  document.getElementById('sagaRequirementHint').textContent = hint;
+
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById(`act-pill-${i}`);
+    if (!el) continue;
+    if (i < act) el.className = 'py-2 px-1 rounded-lg bg-emerald-950/90 text-emerald-300 border border-emerald-600/60';
+    else if (i === act) el.className = 'py-2 px-1 rounded-lg bg-amber-500 text-slate-950 shadow';
+    else el.className = 'py-2 px-1 rounded-lg bg-slate-900 text-slate-500 border border-slate-800';
+  }
+}
+
+function setConquestSubMode(sub) {
+  if (state.isSpinning) return;
+  state.conquestSubMode = sub;
+
+  document.querySelectorAll('.conquest-sub-btn').forEach(b => {
+    b.className = 'conquest-sub-btn touch-target py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 text-slate-300';
+  });
+  document.getElementById(`sub-${sub}`).className = 'conquest-sub-btn touch-target py-2.5 px-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 text-slate-950 shadow';
+
+  const wheelArea = document.getElementById('conquest-wheel-area');
+  const raidArea = document.getElementById('territory-battle-area');
+
+  if (sub === 'raid') {
+    wheelArea.classList.add('hidden');
+    raidArea.classList.remove('hidden');
+    populateTerritoryDropdown();
+    updateMatchupPreview();
+    drawBattleWheel();
+  } else {
+    raidArea.classList.add('hidden');
+    wheelArea.classList.remove('hidden');
+    document.getElementById('conquestWheelTitle').textContent = sub === 'ambition' ? "Conqueror's Ambition Wheel" : "Voyage, Training & Haki Bloom Wheel";
+    document.getElementById('conquestWheelDesc').textContent = sub === 'ambition'
+      ? "Set your character's supreme dream across the seas."
+      : "Spin for Haki Bloom Training Arcs, Awakening Breakthroughs, Flagship Upgrades & Road Poneglyphs!";
+    drawConquestWheel();
+  }
+}
+
+function drawConquestWheel() {
+  const pool = state.conquestSubMode === 'ambition' ? CONQUEROR_GOALS : VOYAGE_EVENTS;
+  drawWeightedWheel('conquestWheelCanvas', pool, wheelAngles.conquest);
+}
+
+function spinConquestWheel() {
+  const pool = state.conquestSubMode === 'ambition' ? CONQUEROR_GOALS : VOYAGE_EVENTS;
+  spinWeightedWheel('conquestWheelCanvas', 'conquest', pool, (result) => {
+    const resBox = document.getElementById('conquestEventResult');
+    if (state.conquestSubMode === 'ambition') {
+      state.character.goal = result.name;
+      resBox.innerHTML = `<strong class="text-amber-400">👑 Supreme Ambition:</strong> ${result.name} — <span class="text-slate-300">${result.desc}</span>`;
+      showToast(`Goal Set: ${result.name}`, 'legendary');
+    } else {
+      state.character.eventsCompleted += 1;
+      state.character.powerBonus += result.powerBonus || 0;
+      state.character.bountyBonus += result.bountyBonus || 0;
+
+      if (result.type === 'poneglyph') {
+        state.character.poneglyphs = Math.min(4, state.character.poneglyphs + 1);
+      } else if (result.type === 'awaken' && state.character.rolls.fruit && state.character.rolls.fruit.type !== 'None') {
+        state.character.rolls.awakening = { name: 'Awakened Fruit!', rarity: 'Mythical', power: 880, desc: 'Awakened during Grand Line voyage!' };
+      } else if (result.type === 'ship') {
+        state.character.shipTier = Math.min(2, state.character.shipTier + 1);
+      } else if (result.type === 'recruit' && state.character.crew.length < 6) {
+        const avail = getAvailableCrewPool();
+        if (avail.length > 0) {
+          state.character.crew.push(avail[Math.floor(Math.random() * avail.length)]);
+          renderCrewGrid();
+        }
+      }
+
+      resBox.innerHTML = `<strong class="text-sky-400">🌊 Voyage Event: ${result.name}</strong><br/><span class="text-slate-300">${result.desc}</span>`;
+      showToast(result.name, 'legendary');
+    }
+    updatePosterUI();
+  });
+}
+
+function populateTerritoryDropdown() {
+  const select = document.getElementById('territorySelect');
+  const territories = state.gameMode === 'ongoing' ? state.world.territories : DEFAULT_TERRITORIES;
+  select.innerHTML = territories.map(t =>
+    `<option value="${t.id}" ${t.id === state.selectedTerritoryId ? 'selected' : ''}>[${t.sea}] ${t.name} — ${t.ruler} (PWR: ${t.power.toLocaleString()})</option>`
+  ).join('');
+}
+
+function spinRandomTerritory() {
+  if (state.isSpinning) return;
+  const territories = state.gameMode === 'ongoing' ? state.world.territories : DEFAULT_TERRITORIES;
+  const pick = territories[Math.floor(Math.random() * territories.length)];
+  state.selectedTerritoryId = pick.id;
+  populateTerritoryDropdown();
+  updateMatchupPreview();
+  drawBattleWheel();
+  showToast(`Target Locked: ${pick.name}!`, 'info');
+}
+
+function getBattleSimulationModel() {
+  const territories = state.gameMode === 'ongoing' ? state.world.territories : DEFAULT_TERRITORIES;
+  const target = territories.find(t => t.id === state.selectedTerritoryId) || territories[0];
+  const { totalFleetPower } = calculateCharacterMetrics();
+  const r = state.character.rolls;
+
+  let situationalBonus = 0;
+  let bonusLabel = '';
+  if (r.race?.name === 'Fish-Man' && target.id === 'fishman') {
+    situationalBonus += 650;
+    bonusLabel = '+650 Undersea Fish-Man Advantage';
+  } else if (r.fruit?.name?.includes('Yami-Yami')) {
+    situationalBonus += 500;
+    bonusLabel = '+500 Darkness Nullification';
+  } else if (r.fruit?.name?.includes('Nika') && target.id === 'skypiea') {
+    situationalBonus += 850;
+    bonusLabel = '+850 Rubber Natural Counter vs Lightning!';
+  } else if (r.haki?.conq && target.power >= 8500) {
+    situationalBonus += 350;
+    bonusLabel = '+350 Conqueror’s Haki Clash Synergy';
+  }
+
+  const effectiveChallengerPower = Math.max(250, totalFleetPower + situationalBonus);
+  const diffGap = effectiveChallengerPower - target.power;
+
+  let slices = [];
+  let expectedDiff = 'High Diff';
+
+  if (diffGap >= 2800) {
+    expectedDiff = 'Win: Neg / No Diff';
+    slices = [
+      { name: 'WIN: Neg / No Diff (One-Shot!)', weight: 65, win: true, diff: 'NO DIFF', color: '#059669' },
+      { name: 'WIN: Low Diff', weight: 25, win: true, diff: 'LOW DIFF', color: '#0284c7' },
+      { name: 'WIN: Mid Diff (Held Back)', weight: 8, win: true, diff: 'MID DIFF', color: '#4f46e5' },
+      { name: 'Stalemate / Enemy Fled', weight: 2, win: false, diff: 'STALEMATE', color: '#64748b' }
+    ];
+  } else if (diffGap >= 1100) {
+    expectedDiff = 'Win: Low / Mid Diff';
+    slices = [
+      { name: 'WIN: Low Diff', weight: 42, win: true, diff: 'LOW DIFF', color: '#059669' },
+      { name: 'WIN: Mid Diff', weight: 38, win: true, diff: 'MID DIFF', color: '#0284c7' },
+      { name: 'WIN: High Diff', weight: 14, win: true, diff: 'HIGH DIFF', color: '#7c3aed' },
+      { name: 'LOSS: Caught Off-Guard (Mid Diff)', weight: 6, win: false, diff: 'MID DIFF LOSS', color: '#dc2626' }
+    ];
+  } else if (diffGap >= -650) {
+    expectedDiff = 'High / Extreme Diff Clash';
+    const winBias = diffGap >= 0 ? 54 : 44;
+    const lossBias = 100 - winBias;
+    slices = [
+      { name: 'WIN: Extreme Diff (Barely Survived!)', weight: Math.round(winBias * 0.6), win: true, diff: 'EXTREME DIFF', color: '#059669' },
+      { name: 'WIN: High Diff (Haki Bloom!)', weight: Math.round(winBias * 0.4), win: true, diff: 'HIGH DIFF', color: '#0284c7' },
+      { name: 'Double KO / 3-Day Stalemate', weight: 8, win: false, diff: 'EXTREME STALEMATE', color: '#d97706' },
+      { name: 'LOSS: Extreme Diff Defeat', weight: Math.round(lossBias * 0.55), win: false, diff: 'EXTREME DIFF LOSS', color: '#dc2626' },
+      { name: 'LOSS: High Diff Defeat', weight: Math.round(lossBias * 0.37), win: false, diff: 'HIGH DIFF LOSS', color: '#991b1b' }
+    ];
+  } else if (diffGap >= -2400) {
+    expectedDiff = 'Underdog High/Extreme Diff';
+    slices = [
+      { name: 'MIRACLE WIN: Extreme Diff Upset!', weight: 18, win: true, diff: 'EXTREME DIFF UPSET', color: '#059669' },
+      { name: 'Haki Bloom Escape (Survived!)', weight: 14, win: false, diff: 'NARROW ESCAPE', color: '#d97706' },
+      { name: 'LOSS: High Diff Defeat', weight: 38, win: false, diff: 'HIGH DIFF LOSS', color: '#dc2626' },
+      { name: 'LOSS: Mid Diff Defeat', weight: 30, win: false, diff: 'MID DIFF LOSS', color: '#991b1b' }
+    ];
+  } else {
+    expectedDiff = 'Overwhelming Enemy (No/Low Diff)';
+    slices = [
+      { name: 'MIRACLE: Shanks/Kuma Intervention!', weight: 4, win: false, diff: 'MIRACLE ESCAPE', color: '#d97706' },
+      { name: 'LOSS: Low Diff Crushed', weight: 28, win: false, diff: 'LOW DIFF LOSS', color: '#dc2626' },
+      { name: 'LOSS: Neg / No Diff One-Shotted', weight: 68, win: false, diff: 'NO DIFF LOSS', color: '#7f1d1d' }
+    ];
+  }
+
+  const totalW = slices.reduce((s, x) => s + x.weight, 0);
+  const winW = slices.filter(x => x.win).reduce((s, x) => s + x.weight, 0);
+  const winChance = Math.round((winW / totalW) * 100);
+
+  return { target, effectiveChallengerPower, bonusLabel, slices, winChance, expectedDiff };
+}
+
+function updateMatchupPreview() {
+  const { target, effectiveChallengerPower, bonusLabel, winChance, expectedDiff } = getBattleSimulationModel();
+
+  document.getElementById('vsChallengerName').textContent = state.character.name || 'Your Crew';
+  document.getElementById('vsChallengerPower').textContent = `Power: ${effectiveChallengerPower.toLocaleString()}`;
+  document.getElementById('vsChallengerBonus').textContent = bonusLabel;
+
+  document.getElementById('vsDefenderTag').textContent = target.isCustom ? 'Player Emperor' : target.rulerTitle;
+  document.getElementById('vsDefenderName').textContent = target.ruler;
+  document.getElementById('vsDefenderPower').textContent = `Power: ${target.power.toLocaleString()}`;
+  document.getElementById('vsDefenderBounty').textContent = `${target.bounty.toLocaleString()} ฿`;
+
+  document.getElementById('winChancePct').textContent = `${winChance}%`;
+  document.getElementById('expectedDiffLabel').textContent = expectedDiff;
+  document.getElementById('winProbBar').style.width = `${winChance}%`;
+  document.getElementById('lossProbBar').style.width = `${100 - winChance}%`;
+}
+
+function drawBattleWheel() {
+  const { slices } = getBattleSimulationModel();
+  drawWeightedWheel('battleWheelCanvas', slices, wheelAngles.battle);
+}
+
+function spinBattleWheel() {
+  const { target, effectiveChallengerPower, slices } = getBattleSimulationModel();
+
+  if (target.requiresPoneglyphs && state.character.poneglyphs < 4) {
+    showToast(`🔒 You need 4/4 Road Poneglyphs to reach Laugh Tale! (${state.character.poneglyphs}/4)`, 'info');
+    return;
+  }
+
+  spinWeightedWheel('battleWheelCanvas', 'battle', slices, (outcome) => {
+    const diffBadge = document.getElementById('battleDiffBadge');
+    const narrative = document.getElementById('battleNarrativeText');
+    const charName = state.character.name || 'Your Captain';
+
+    diffBadge.classList.remove('hidden');
+    diffBadge.textContent = outcome.diff;
+
+    if (outcome.win) {
+      diffBadge.className = 'text-xs font-black px-2.5 py-0.5 rounded bg-emerald-600 text-white';
+      const bountyGain = Math.round((target.bounty * 0.35 + 300000000) / 100000) * 100000;
+      state.character.bountyBonus += bountyGain;
+      state.character.powerBonus += outcome.diff.includes('EXTREME') ? 500 : 250;
+
+      if (!state.character.conqueredIslands.includes(target.name)) {
+        state.character.conqueredIslands.push(target.name);
+      }
+      if (target.poneglyph && state.character.poneglyphs < 4) {
+        state.character.poneglyphs += 1;
+      }
+
+      if (state.gameMode === 'ongoing') {
+        const worldTarget = state.world.territories.find(t => t.id === target.id);
+        if (worldTarget) {
+          worldTarget.ruler = charName;
+          worldTarget.rulerTitle = target.id === 'laughtale' ? 'KING OF THE PIRATES' : 'Conquering Emperor';
+          worldTarget.power = Math.max(worldTarget.power, effectiveChallengerPower);
+          worldTarget.bounty = calculateCharacterMetrics().bounty;
+          worldTarget.isCustom = true;
+        }
+        state.world.chronicleLog.unshift(
+          `⚔️ <strong>${charName}</strong> defeated <strong>${target.ruler}</strong> (${outcome.diff}) to conquer <strong>${target.name}</strong>!`
+        );
+        saveCurrentCharacterToChronicle(true);
+        saveOngoingWorldState();
+        populateTerritoryDropdown();
+        renderInteractiveMap();
+        renderLeaderboard();
+      }
+
+      narrative.innerHTML = `
+        <strong class="text-emerald-400">VICTORY (${outcome.diff})!</strong> 
+        The heavens above <strong>${target.name}</strong> split apart as <strong>${charName}</strong> defeats <strong>${target.ruler}</strong>! 
+        You now rule <strong>${target.name}</strong>${target.poneglyph ? ' and claimed a <strong>Road Poneglyph</strong>' : ''}, surging your bounty by <strong class="text-amber-400">+${bountyGain.toLocaleString()} ฿</strong>!
+      `;
+      showToast(`CONQUERED ${target.name.toUpperCase()} (${outcome.diff})!`, 'legendary');
+    } else {
+      diffBadge.className = 'text-xs font-black px-2.5 py-0.5 rounded bg-red-600 text-white';
+      const consolation = outcome.diff.includes('EXTREME') || outcome.diff.includes('ESCAPE') ? 100000000 : 0;
+      state.character.bountyBonus += consolation;
+
+      narrative.innerHTML = `
+        <strong class="text-red-400">${outcome.name}!</strong> 
+        <strong>${target.ruler}</strong> successfully defended <strong>${target.name}</strong> against <strong>${charName}</strong>. 
+        ${consolation > 0 ? 'Surviving such a clash still raised your infamy (+100,000,000 ฿)!' : 'Train in Voyage Events or recruit stronger crewmates before invading again!'}
+      `;
+      showToast(`Battle Result: ${outcome.diff}`, 'info');
+    }
+
+    updatePosterUI();
+    updateMatchupPreview();
+  });
+}
+
+// --- 17. LIVE INTERACTIVE 42-ISLAND SVG MAP ---
+function setMapSeaFilter(sea) {
+  mapSeaFilter = sea;
+  document.querySelectorAll('.map-sea-btn').forEach(btn => {
+    btn.className = 'map-sea-btn touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300';
+  });
+  const active = document.getElementById(`sea-tab-${sea}`);
+  if (active) active.className = 'map-sea-btn touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 shadow';
+
+  const svg = document.getElementById('grandLineSvgMap');
+  if (svg) {
+    if (sea === 'ALL') {
+      svg.setAttribute('viewBox', '0 0 960 520');
+    } else {
+      const region = SEA_REGIONS.find(r => r.key === sea);
+      if (region) svg.setAttribute('viewBox', region.viewBox);
+    }
+  }
+  renderInteractiveMap();
+}
+
+function renderInteractiveMap() {
+  const layer = document.getElementById('mapNodesLayer');
+  if (!layer) return;
+
+  const territories = state.gameMode === 'ongoing' ? state.world.territories : DEFAULT_TERRITORIES;
+  const isZoomed = mapSeaFilter !== 'ALL';
+
+  layer.innerHTML = territories.map(t => {
+    const isDimmed = isZoomed && t.sea !== mapSeaFilter;
+    const isMine = state.character.conqueredIslands.includes(t.name);
+    const isSelected = t.id === inspectedTerritoryId;
+    const fill = isMine ? '#10b981' : (t.isCustom ? '#f5c451' : '#ef4444');
+    const stroke = isSelected ? '#ffffff' : '#0f172a';
+    const rSize = isZoomed ? 7.5 : 6.5;
+
+    return `
+      <g data-map-island="${t.id}" class="cursor-pointer" opacity="${isDimmed ? '0.18' : '1'}">
+        <!-- Invisible 18px radius thumb-friendly hit target -->
+        <circle cx="${t.x}" cy="${t.y}" r="18" fill="transparent"/>
+        ${isSelected ? `<circle cx="${t.x}" cy="${t.y}" r="${rSize + 4.5}" fill="none" stroke="#fde047" stroke-width="1.8" stroke-dasharray="3,2"/>` : ''}
+        <circle cx="${t.x}" cy="${t.y}" r="${rSize}" fill="${fill}" stroke="${stroke}" stroke-width="2" class="${isSelected ? 'map-node-pulse' : ''}"/>
+        ${t.poneglyph ? `<circle cx="${t.x + 5.5}" cy="${t.y - 5.5}" r="3" fill="#dc2626" stroke="#fff" stroke-width="1"/>` : ''}
+        <text x="${t.x}" y="${t.y + 15}" fill="#f8fafc" font-size="${isZoomed ? '8.5' : '7.5'}" font-weight="800" text-anchor="middle" style="text-shadow: 0 2px 4px #000; pointer-events: none;">
+          ${t.name.split(' (')[0]}
+        </text>
+        ${isZoomed ? `<text x="${t.x}" y="${t.y + 24}" fill="#fbbf24" font-size="7" font-weight="700" text-anchor="middle" style="text-shadow: 0 2px 4px #000; pointer-events: none;">${t.ruler.split(' (')[0]}</text>` : ''}
+      </g>
+    `;
+  }).join('');
+
+  inspectMapTerritory(inspectedTerritoryId, false);
+  renderRegionalHegemonyPanel();
+}
+
+function renderRegionalHegemonyPanel() {
+  const grid = document.getElementById('regionalHegemonyGrid');
+  const badge = document.getElementById('hegemonyCountBadge');
+  if (!grid || !badge) return;
+
+  const territories = state.gameMode === 'ongoing' ? state.world.territories : DEFAULT_TERRITORIES;
+  let dominatedCount = 0;
+
+  grid.innerHTML = SEA_REGIONS.map(region => {
+    const seaIslands = territories.filter(t => t.sea === region.key);
+    const owned = seaIslands.filter(t => state.character.conqueredIslands.includes(t.name)).length;
+    const total = seaIslands.length;
+    const isComplete = total > 0 && owned === total;
+    if (isComplete) dominatedCount++;
+
+    return `
+      <button type="button" data-action="map-sea" data-sea="${region.key}" class="text-left touch-target rounded-xl p-2.5 border transition ${isComplete ? 'bg-emerald-950/70 border-emerald-500/70' : 'bg-slate-900/90 border-slate-800 hover:border-amber-500/40'}">
+        <div class="flex items-center justify-between text-xs font-extrabold">
+          <span class="${isComplete ? 'text-emerald-300' : 'text-white'}">${region.key}</span>
+          <span class="${isComplete ? 'text-amber-300' : 'text-slate-400'}">${owned}/${total}</span>
+        </div>
+        <div class="text-[10px] text-slate-400 mt-0.5 truncate">${isComplete ? `👑 ${region.title}` : `Bonus: +${(region.bonusBounty / 1000000).toLocaleString()}M ฿`}</div>
+        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1.5">
+          <div class="h-full ${isComplete ? 'bg-emerald-400' : 'bg-amber-500'}" style="width: ${total ? Math.round((owned / total) * 100) : 0}%"></div>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  badge.textContent = `${dominatedCount} / ${SEA_REGIONS.length} Seas Dominated`;
+}
+
+function inspectMapTerritory(id, notify = false) {
+  inspectedTerritoryId = id;
+  const territories = state.gameMode === 'ongoing' ? state.world.territories : DEFAULT_TERRITORIES;
+  const t = territories.find(x => x.id === id) || territories[0];
+
+  document.getElementById('inspSeaBadge').textContent = t.sea;
+  const ponBadge = document.getElementById('inspPoneglyphBadge');
+  if (t.poneglyph) ponBadge.classList.remove('hidden');
+  else ponBadge.classList.add('hidden');
+
+  document.getElementById('inspIslandName').textContent = t.name;
+  document.getElementById('inspRulerName').textContent = t.ruler;
+  document.getElementById('inspRulerTitle').textContent = t.rulerTitle;
+  document.getElementById('inspPower').textContent = t.power.toLocaleString();
+  document.getElementById('inspBounty').textContent = `${t.bounty.toLocaleString()} ฿`;
+
+  if (notify) renderInteractiveMap();
+}
+
+function invadeInspectedIsland() {
+  state.selectedTerritoryId = inspectedTerritoryId;
+  switchTab('voyage');
+  setConquestSubMode('raid');
+}
+
+// --- 18. GLOBAL LEADERBOARD & CHRONICLE ---
+function setLeaderboardFilter(filter) {
+  state.leaderboardFilter = filter;
+  document.querySelectorAll('.lb-filter-btn').forEach(b => {
+    b.className = 'lb-filter-btn touch-target px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300';
+  });
+  const active = document.getElementById(`lb-${filter}`);
+  if (active) active.className = 'lb-filter-btn touch-target px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950';
+  renderLeaderboard();
+}
+
+function renderLeaderboard() {
+  const tbody = document.getElementById('leaderboardTableBody');
+  if (!tbody) return;
+
+  let combined = [...CANON_LEADERBOARD_LEGENDS];
+
+  if (state.gameMode === 'ongoing' && state.world.playerLegends.length > 0) {
+    state.world.playerLegends.forEach(pl => {
+      combined = combined.filter(c => c.name !== pl.name);
+      combined.push(pl);
+    });
+  }
+
+  const { totalFleetPower, bounty } = calculateCharacterMetrics();
+  if (totalFleetPower > 0) {
+    const activeName = state.character.name || 'Your Captain';
+    combined = combined.filter(c => c.name !== activeName);
+    combined.push({
+      name: activeName,
+      title: state.character.rolls.affiliation?.name || 'Rising Legend',
+      faction: state.character.rolls.affiliation?.isMarine ? 'MARINE' : 'PIRATE',
+      power: totalFleetPower,
+      bounty: bounty,
+      islands: state.character.conqueredIslands.length,
+      isPlayer: true
+    });
+  }
+
+  if (state.leaderboardFilter === 'PLAYER') combined = combined.filter(x => x.isPlayer);
+  else if (state.leaderboardFilter === 'PIRATE') combined = combined.filter(x => x.faction === 'PIRATE');
+  else if (state.leaderboardFilter === 'MARINE') combined = combined.filter(x => x.faction === 'MARINE');
+
+  combined.sort((a, b) => b.bounty - a.bounty || b.power - a.power);
+
+  tbody.innerHTML = combined.map((entry, idx) => {
+    const rankMedal = idx === 0 ? '👑 #1' : idx === 1 ? '🥈 #2' : idx === 2 ? '🥉 #3' : `#${idx + 1}`;
+    const rowHighlight = entry.isPlayer ? 'bg-amber-500/10' : '';
+    return `
+      <tr class="${rowHighlight} hover:bg-slate-900/80 transition">
+        <td class="py-2.5 px-3 font-black ${idx < 3 ? 'text-amber-400' : 'text-slate-400'}">${rankMedal}</td>
+        <td class="py-2.5 px-3">
+          <div class="font-bold text-white flex items-center gap-1.5">
+            ${entry.name}
+            ${entry.isPlayer ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-900 text-emerald-300 border border-emerald-600/60 uppercase">Player</span>' : ''}
+          </div>
+          <div class="text-[11px] text-slate-400">${entry.title}</div>
+        </td>
+        <td class="py-2.5 px-3 font-extrabold text-sky-300">${entry.power.toLocaleString()}</td>
+        <td class="py-2.5 px-3 font-bold text-slate-300">${entry.islands || 0}</td>
+        <td class="py-2.5 px-3 text-right font-cinzel font-black text-amber-400">${entry.bounty.toLocaleString()} ฿</td>
+      </tr>
+    `;
+  }).join('');
+
+  renderChronicleList();
+}
+
+function renderChronicleList() {
+  const container = document.getElementById('chronicleHistoryList');
+  if (!container) return;
+
+  const claimedFruits = Object.entries(state.world.claimedFruits);
+  const claimedWeapons = Object.entries(state.world.claimedWeapons);
+  const logs = state.world.chronicleLog;
+
+  if (logs.length === 0 && claimedFruits.length === 0 && claimedWeapons.length === 0) {
+    container.innerHTML = `<p class="text-slate-500 italic">No legends recorded yet. Save your character or conquer islands to write history!</p>`;
+    return;
+  }
+
+  let html = '';
+  if (claimedFruits.length > 0) {
+    html += `<div class="p-2 rounded bg-purple-950/40 border border-purple-800/50 text-purple-200 mb-2">
+      <strong>🍎 Claimed Devil Fruits:</strong> ${claimedFruits.map(([f, u]) => `${f} (<em>${u}</em>)`).join(', ')}
+    </div>`;
+  }
+  if (claimedWeapons.length > 0) {
+    html += `<div class="p-2 rounded bg-amber-950/40 border border-amber-800/50 text-amber-200 mb-2">
+      <strong>⚔️ Claimed Meito Blades:</strong> ${claimedWeapons.map(([w, u]) => `${w} (<em>${u}</em>)`).join(', ')}
+    </div>`;
+  }
+  html += logs.map(entry => `<div class="border-b border-slate-800/80 pb-1.5">${entry}</div>`).join('');
+  container.innerHTML = html;
+}
+
+function saveCurrentCharacterToChronicle(silent = false) {
+  const { totalFleetPower, bounty } = calculateCharacterMetrics();
+  if (totalFleetPower === 0) {
+    if (!silent) showToast('Spin at least one attribute before saving to the Leaderboard!', 'info');
+    return;
+  }
+  const r = state.character.rolls;
+  const charName = state.character.name || 'Unknown Pirate';
+
+  if (r.fruit && r.fruit.type !== 'None') state.world.claimedFruits[r.fruit.name] = charName;
+  if (r.weapon && r.weapon.unique) state.world.claimedWeapons[r.weapon.name] = charName;
+
+  const entryObj = {
+    name: charName,
+    title: `${r.affiliation?.name || 'Pirate'} • ${r.fruit?.name || 'No Fruit'}`,
+    faction: r.affiliation?.isMarine ? 'MARINE' : 'PIRATE',
+    power: totalFleetPower,
+    bounty: bounty,
+    islands: state.character.conqueredIslands.length,
+    isPlayer: true
+  };
+
+  state.world.playerLegends = state.world.playerLegends.filter(p => p.name !== charName);
+  state.world.playerLegends.push(entryObj);
+
+  if (!silent) {
+    state.world.chronicleLog.unshift(
+      `📜 <strong>${charName}</strong> entered the Global Leaderboard with <strong>${bounty.toLocaleString()} ฿</strong> Bounty & <strong>${totalFleetPower.toLocaleString()}</strong> Power!`
+    );
+    showToast(`Saved ${charName} to Global Leaderboard!`, 'legendary');
+  }
+
+  saveOngoingWorldState();
+  renderLeaderboard();
+}
+
+// --- 19. SHARE & RESET MODALS ---
+function openWorldShareModal() {
+  document.getElementById('worldJsonTextarea').value = JSON.stringify(state.world);
+  document.getElementById('shareWorldModal').classList.remove('hidden');
+}
+
+function copyWorldJson() {
+  const ta = document.getElementById('worldJsonTextarea');
+  ta.select();
+  ta.setSelectionRange(0, 99999);
+  try {
+    document.execCommand('copy');
+    showToast('World Save JSON copied to clipboard!', 'legendary');
+  } catch (e) {
+    showToast('Select all text in the box and tap Copy.', 'info');
+  }
+}
+
+function importWorldJson() {
+  try {
+    const raw = document.getElementById('worldJsonTextarea').value.trim();
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.territories)) throw new Error('Invalid format');
+    state.world = {
+      claimedFruits: parsed.claimedFruits || {},
+      claimedWeapons: parsed.claimedWeapons || {},
+      territories: parsed.territories,
+      playerLegends: parsed.playerLegends || [],
+      chronicleLog: parsed.chronicleLog || []
+    };
+    saveOngoingWorldState();
+    document.getElementById('shareWorldModal').classList.add('hidden');
+    selectStep(state.currentStepIndex);
+    populateTerritoryDropdown();
+    renderInteractiveMap();
+    renderLeaderboard();
+    showToast('Friend’s Ongoing World imported successfully!', 'legendary');
+  } catch (e) {
+    showToast('Invalid World Save JSON code.', 'info');
+  }
+}
+
+function executeResetEra() {
+  state.world = {
+    claimedFruits: {},
+    claimedWeapons: {},
+    territories: JSON.parse(JSON.stringify(DEFAULT_TERRITORIES)),
+    playerLegends: [],
+    chronicleLog: []
+  };
+  saveOngoingWorldState();
+  document.getElementById('resetModal').classList.add('hidden');
+  selectStep(state.currentStepIndex);
+  populateTerritoryDropdown();
+  renderInteractiveMap();
+  renderLeaderboard();
+  showToast('The Great Pirate Era has been reset!', 'info');
+}
+
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  const style = type === 'legendary'
+    ? 'bg-gradient-to-r from-amber-600 to-red-800 border-amber-300 text-white'
+    : 'bg-slate-900/95 border-amber-500/50 text-amber-200';
+  el.className = `${style} border px-3.5 py-2 rounded-xl shadow-2xl text-xs font-extrabold tracking-wide transition-all duration-300`;
+  el.textContent = message;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    setTimeout(() => el.remove(), 300);
+  }, 3000);
+}
+
+window.addEventListener('resize', () => {
+  if (state.activeTab === 'create') drawCurrentDestinyWheel();
+  if (state.activeTab === 'crew') drawCrewWheel();
+  if (state.activeTab === 'voyage') {
+    if (state.conquestSubMode === 'raid') drawBattleWheel();
+    else drawConquestWheel();
+  }
+});
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+</script>
+</body>
+</html>
